@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Formulario de contacto con validación en JavaScript.">
+  <title>Contacto | Nombre del sitio</title>
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/main.js" defer></script>
+  <script src="js/formulario.js" defer></script>
+</head>
+<body>
+  <header>
+    <p>Nombre del sitio</p>
+    <nav aria-label="Navegación principal">
+      <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="contexto.html">Contexto</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="juego.html">Juego</a></li>
+          <li><a href="datos.html">Datos</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+          <li><a href="creditos.html">Créditos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Contacto</h1>
+    <section>
+      <h2>Escribinos</h2>
+      <!-- TODO: definir el servicio de envío (action) y documentarlo en el README y el PDF -->
+      <form id="formulario-contacto" method="post" novalidate>
+        <div>
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" required>
+        </div>
+        <div>
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" required>
+        </div>
+        <div>
+          <label for="asunto">Asunto</label>
+          <input type="text" id="asunto" name="asunto" required>
+        </div>
+        <div>
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+        </div>
+        <button type="submit">Enviar</button>
+      </form>
+      <div id="estado-formulario" role="status" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>TP Final de Informática General &middot; Universidad Nacional de las Artes</p>
+  </footer>
+</body>
+</html>
