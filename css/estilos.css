@@ -1,6 +1,14 @@
 /* ==========================================================
    estilos.css: hoja de estilos propia del sitio
-   Se carga después del framework CSS para poder personalizarlo.
-   Orden sugerido: variables, base, layout, componentes,
-   páginas específicas y, al final, las media queries (mobile first).
+   Se carga después de Bootstrap para poder personalizarlo.
+   Por ahora solo lo mínimo: la identidad visual se define
+   cuando el contenido de las páginas esté armado.
    ========================================================== */
+
+h1,
+h2,
+h3,
+.navbar-brand,
+.nav-link {
+  font-family: "Source Code Pro", monospace;
+}

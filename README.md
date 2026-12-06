@@ -1,6 +1,6 @@
-# Nombre del proyecto
+# Nadie sostiene la torre
 
-Descripción breve del proyecto y de su temática (2 o 3 líneas).
+Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del panóptico de Foucault y de la sociedad de la transparencia de Byung-Chul Han para pensar la vigilancia contemporánea, y propone una obra interactiva propia.
 
 ## Datos académicos
 
@@ -19,10 +19,10 @@ Descripción breve del proyecto y de su temática (2 o 3 líneas).
 - HTML5
 - CSS3
 - JavaScript
-- Framework CSS: _(completar)_
-- Librería o framework JavaScript: _(completar)_
-- Servicio de envío del formulario: _(completar)_
-- API pública: _(completar)_
+- Framework CSS: Bootstrap 5.3.3
+- Librería JavaScript: Typewriter
+- Servicio de envío del formulario: Formspree
+- API pública: ipwho.is
 
 ## Funcionalidades
 
