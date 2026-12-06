@@ -4,20 +4,9 @@
    Se carga después de Bootstrap para personalizar el tema.
    ========================================================== */
 
-/* Paleta y colores de apoyo */
-:root {
-  --negro: #000000;
-  --claro: #F4F5F2;
-  --lima: #A8F730;
-  --magenta: #E727CD;
-  --azul: #2803FF;
-  --linea: rgba(244, 245, 242, 0.18);
-  --tenue: rgba(244, 245, 242, 0.65);
-}
-
 body {
-  background-color: var(--negro);
-  color: var(--claro);
+  background-color: #000000;
+  color: #F4F5F2;
   font-family: "Source Code Pro", monospace;
   line-height: 1.65;
 }
@@ -29,7 +18,7 @@ h3,
 .navbar-brand,
 .nav-link,
 .etiqueta,
-.hoja-barra {
+.hoja header {
   font-family: "Departure Mono", monospace;
   font-weight: 400;
 }
@@ -56,23 +45,23 @@ h3 {
 
 /* Enlaces y selección de texto */
 a {
-  color: var(--lima);
+  color: #A8F730;
   text-underline-offset: 3px;
 }
 
 a:hover {
-  color: var(--magenta);
+  color: #E727CD;
 }
 
 ::selection {
-  background-color: var(--lima);
-  color: var(--negro);
+  background-color: #A8F730;
+  color: #000000;
 }
 
 /* Etiqueta chica para encabezar una sección */
 .etiqueta {
   margin-bottom: 0.5rem;
-  color: var(--lima);
+  color: #A8F730;
   font-size: 11px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -80,39 +69,39 @@ a:hover {
 
 /* Barra de navegación */
 .navbar {
-  border-bottom: 1px solid var(--linea);
+  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
 }
 
 .navbar-brand {
-  color: var(--claro);
+  color: #F4F5F2;
   font-size: 18px;
 }
 
 .navbar-brand:hover {
-  color: var(--claro);
+  color: #F4F5F2;
 }
 
 .navbar .nav-link {
-  color: var(--tenue);
+  color: rgba(244, 245, 242, 0.65);
   font-size: 15px;
 }
 
 .navbar .nav-link:hover {
-  color: var(--magenta);
+  color: #E727CD;
 }
 
 .navbar .nav-link.active {
-  color: var(--lima);
+  color: #A8F730;
 }
 
 .navbar-toggler {
-  border-color: var(--linea);
+  border-color: rgba(244, 245, 242, 0.18);
 }
 
 /* Pie de página */
 footer {
-  --bs-border-color: var(--linea);
-  color: var(--tenue);
+  border-top: 1px solid rgba(244, 245, 242, 0.18);
+  color: rgba(244, 245, 242, 0.65);
 }
 
 footer p {
@@ -129,34 +118,174 @@ footer p {
 }
 
 .btn-primary {
-  --bs-btn-color: var(--negro);
-  --bs-btn-bg: var(--lima);
-  --bs-btn-border-color: var(--lima);
-  --bs-btn-hover-color: var(--lima);
-  --bs-btn-hover-bg: transparent;
-  --bs-btn-hover-border-color: var(--lima);
-  --bs-btn-active-color: var(--negro);
-  --bs-btn-active-bg: var(--lima);
-  --bs-btn-active-border-color: var(--lima);
+  border-color: #A8F730;
+  background-color: #A8F730;
+  color: #000000;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  border-color: #A8F730;
+  background-color: transparent;
+  color: #A8F730;
+}
+
+.btn.btn-primary:active {
+  border-color: #A8F730;
+  background-color: #A8F730;
+  color: #000000;
+}
+
+.boton-borde {
+  border-color: #E727CD;
+  background-color: transparent;
+  color: #E727CD;
+}
+
+.boton-borde:hover,
+.boton-borde:focus-visible {
+  border-color: #E727CD;
+  background-color: #E727CD;
+  color: #000000;
+}
+
+.btn.boton-borde:active {
+  border-color: #E727CD;
+  background-color: #E727CD;
+  color: #000000;
+}
+
+/* Inicio: tres secciones con id y selectores de etiqueta adentro */
+#portada {
+  padding: 6rem 0 2.5rem;
+}
+
+#portada h1 {
+  max-width: 900px;
+  font-size: 66px;
+}
+
+#portada .btn {
+  padding: 0.65rem 1.25rem;
+}
+
+#portada .bajada {
+  max-width: 620px;
+  margin-bottom: 0;
+  font-size: 18px;
+}
+
+#recorrido {
+  padding: 4rem 0;
+}
+
+#recorrido h2 {
+  margin-top: 0;
+}
+
+#recorrido .intro {
+  max-width: 560px;
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+}
+
+#recorrido ol {
+  margin: 2rem 0 0;
+  padding: 0;
+  border-top: 1px solid rgba(244, 245, 242, 0.18);
+  list-style: none;
+}
+
+#recorrido li {
+  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+#recorrido li a {
+  display: grid;
+  grid-template-columns: 56px minmax(150px, 220px) 1fr;
+  gap: 1rem;
+  align-items: baseline;
+  padding: 1.35rem 0;
+  color: #F4F5F2;
+  text-decoration: none;
+}
+
+#recorrido li a div {
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+#recorrido li a strong {
+  font-family: "Departure Mono", monospace;
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+#recorrido li a p {
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 15px;
+}
+
+#recorrido li a:hover div,
+#recorrido li a:hover strong,
+#recorrido li a:focus-visible div,
+#recorrido li a:focus-visible strong {
+  color: #E727CD;
+}
+
+#recorrido .nota {
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 14px;
+}
+
+#cierre {
+  padding: 4rem 0 6rem;
+  border-top: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+#cierre h2 {
+  margin-top: 0;
+}
+
+#cierre p {
+  max-width: 680px;
+  margin-bottom: 0.75rem;
+  font-size: 18px;
+}
+
+#cierre .pregunta {
+  margin-top: 2rem;
+  padding-left: 1rem;
+  border-left: 3px solid #A8F730;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 22px;
+  line-height: 1.4;
 }
 
 /* Formularios */
 .form-label {
-  color: var(--tenue);
+  color: rgba(244, 245, 242, 0.65);
   font-size: 13px;
 }
 
 .form-control {
-  border: 1px solid var(--linea);
+  border: 1px solid rgba(244, 245, 242, 0.18);
   border-radius: 0;
-  background-color: var(--negro);
-  color: var(--claro);
+  background-color: #000000;
+  color: #F4F5F2;
 }
 
 .form-control:focus {
-  border-color: var(--lima);
-  background-color: var(--negro);
-  color: var(--claro);
+  border-color: #A8F730;
+  background-color: #000000;
+  color: #F4F5F2;
   box-shadow: none;
 }
 
@@ -170,45 +299,45 @@ footer p {
   margin: 2.5rem auto;
 }
 
-.hoja-barra {
+.hoja header {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
-  border-top: 3px solid var(--lima);
-  background-color: var(--negro);
-  color: var(--claro);
+  border-top: 3px solid #A8F730;
+  background-color: #000000;
+  color: #F4F5F2;
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-.hoja-barra span:first-child {
-  color: var(--lima);
+.hoja header span:first-child {
+  color: #A8F730;
 }
 
-.hoja-cuerpo {
+.hoja .texto {
   padding: 1.5rem;
-  background-color: var(--claro);
-  color: var(--negro);
+  background-color: #F4F5F2;
+  color: #000000;
 }
 
-.hoja-cuerpo a {
-  color: var(--azul);
+.hoja .texto a {
+  color: #2803FF;
 }
 
-.hoja-cuerpo a:hover {
-  color: var(--negro);
+.hoja .texto a:hover {
+  color: #000000;
 }
 
-.hoja-cuerpo blockquote {
+.hoja .texto blockquote {
   margin: 0 0 1rem;
   padding-left: 1rem;
-  border-left: 3px solid var(--negro);
+  border-left: 3px solid #000000;
   font-size: 17px;
 }
 
-.hoja-cita {
+.hoja .cita {
   margin-bottom: 1rem;
   font-family: "Departure Mono", monospace;
   font-size: 11px;
@@ -220,19 +349,49 @@ footer p {
 /* Foco visible */
 a:focus-visible,
 .form-control:focus-visible {
-  outline: 2px solid var(--lima);
+  outline: 2px solid #A8F730;
   outline-offset: 3px;
 }
 
 .btn:focus-visible,
 .navbar-toggler:focus-visible {
-  outline: 2px solid var(--claro);
+  outline: 2px solid #F4F5F2;
   outline-offset: 3px;
   box-shadow: none;
 }
 
-.hoja-cuerpo a:focus-visible {
-  outline-color: var(--azul);
+.hoja .texto a:focus-visible {
+  outline-color: #2803FF;
+}
+
+/* Ajustes para pantallas medianas */
+@media (max-width: 767px) {
+  #portada {
+    padding: 3.5rem 0 2rem;
+  }
+
+  #portada h1 {
+    font-size: 55px;
+  }
+
+  #recorrido {
+    padding: 2.5rem 0;
+  }
+
+  #recorrido li a {
+    grid-template-columns: 44px 1fr;
+    gap: 0 0.75rem;
+  }
+
+  #recorrido li a p {
+    grid-column: 2;
+    margin-top: 0.25rem;
+    font-size: 14px;
+  }
+
+  #cierre {
+    padding: 2.5rem 0 4rem;
+  }
 }
 
 /* Ajustes para pantallas chicas */
@@ -241,7 +400,24 @@ a:focus-visible,
     font-size: 33px;
   }
 
+  #portada h1 {
+    font-size: 44px;
+  }
+
   h2 {
     font-size: 22px;
+  }
+
+  #portada .bajada,
+  #cierre p {
+    font-size: 16px;
+  }
+
+  #portada .btn {
+    width: 100%;
+  }
+
+  #recorrido li a strong {
+    font-size: 18px;
   }
 }
