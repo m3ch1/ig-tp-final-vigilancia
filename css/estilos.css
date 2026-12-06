@@ -1,14 +1,247 @@
 /* ==========================================================
-   estilos.css: hoja de estilos propia del sitio
-   Se carga después de Bootstrap para poder personalizarlo.
-   Por ahora solo lo mínimo: la identidad visual se define
-   cuando el contenido de las páginas esté armado.
+   estilos.css
+   Identidad visual de "Nadie sostiene la torre".
+   Se carga después de Bootstrap para personalizar el tema.
    ========================================================== */
 
+/* Paleta y colores de apoyo */
+:root {
+  --negro: #000000;
+  --claro: #F4F5F2;
+  --lima: #A8F730;
+  --magenta: #E727CD;
+  --azul: #2803FF;
+  --linea: rgba(244, 245, 242, 0.18);
+  --tenue: rgba(244, 245, 242, 0.65);
+}
+
+body {
+  background-color: var(--negro);
+  color: var(--claro);
+  font-family: "Source Code Pro", monospace;
+  line-height: 1.65;
+}
+
+/* Títulos, menú y etiquetas en Departure Mono */
 h1,
 h2,
 h3,
 .navbar-brand,
-.nav-link {
-  font-family: "Source Code Pro", monospace;
+.nav-link,
+.etiqueta,
+.hoja-barra {
+  font-family: "Departure Mono", monospace;
+  font-weight: 400;
+}
+
+h1 {
+  margin-bottom: 1rem;
+  font-size: 44px;
+  line-height: 1.05;
+}
+
+h2 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+  font-size: 33px;
+  line-height: 1.1;
+}
+
+h3 {
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+/* Enlaces y selección de texto */
+a {
+  color: var(--lima);
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--magenta);
+}
+
+::selection {
+  background-color: var(--lima);
+  color: var(--negro);
+}
+
+/* Etiqueta chica para encabezar una sección */
+.etiqueta {
+  margin-bottom: 0.5rem;
+  color: var(--lima);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Barra de navegación */
+.navbar {
+  border-bottom: 1px solid var(--linea);
+}
+
+.navbar-brand {
+  color: var(--claro);
+  font-size: 18px;
+}
+
+.navbar-brand:hover {
+  color: var(--claro);
+}
+
+.navbar .nav-link {
+  color: var(--tenue);
+  font-size: 15px;
+}
+
+.navbar .nav-link:hover {
+  color: var(--magenta);
+}
+
+.navbar .nav-link.active {
+  color: var(--lima);
+}
+
+.navbar-toggler {
+  border-color: var(--linea);
+}
+
+/* Pie de página */
+footer {
+  --bs-border-color: var(--linea);
+  color: var(--tenue);
+}
+
+footer p {
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Botones */
+.btn {
+  border-radius: 0;
+  font-family: "Departure Mono", monospace;
+}
+
+.btn-primary {
+  --bs-btn-color: var(--negro);
+  --bs-btn-bg: var(--lima);
+  --bs-btn-border-color: var(--lima);
+  --bs-btn-hover-color: var(--lima);
+  --bs-btn-hover-bg: transparent;
+  --bs-btn-hover-border-color: var(--lima);
+  --bs-btn-active-color: var(--negro);
+  --bs-btn-active-bg: var(--lima);
+  --bs-btn-active-border-color: var(--lima);
+}
+
+/* Formularios */
+.form-label {
+  color: var(--tenue);
+  font-size: 13px;
+}
+
+.form-control {
+  border: 1px solid var(--linea);
+  border-radius: 0;
+  background-color: var(--negro);
+  color: var(--claro);
+}
+
+.form-control:focus {
+  border-color: var(--lima);
+  background-color: var(--negro);
+  color: var(--claro);
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: rgba(244, 245, 242, 0.4);
+}
+
+/* Hoja clara: se usa en Contexto y Créditos */
+.hoja {
+  max-width: 760px;
+  margin: 2.5rem auto;
+}
+
+.hoja-barra {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-top: 3px solid var(--lima);
+  background-color: var(--negro);
+  color: var(--claro);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.hoja-barra span:first-child {
+  color: var(--lima);
+}
+
+.hoja-cuerpo {
+  padding: 1.5rem;
+  background-color: var(--claro);
+  color: var(--negro);
+}
+
+.hoja-cuerpo a {
+  color: var(--azul);
+}
+
+.hoja-cuerpo a:hover {
+  color: var(--negro);
+}
+
+.hoja-cuerpo blockquote {
+  margin: 0 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--negro);
+  font-size: 17px;
+}
+
+.hoja-cita {
+  margin-bottom: 1rem;
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(0, 0, 0, 0.65);
+}
+
+/* Foco visible */
+a:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid var(--lima);
+  outline-offset: 3px;
+}
+
+.btn:focus-visible,
+.navbar-toggler:focus-visible {
+  outline: 2px solid var(--claro);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.hoja-cuerpo a:focus-visible {
+  outline-color: var(--azul);
+}
+
+/* Ajustes para pantallas chicas */
+@media (max-width: 576px) {
+  h1 {
+    font-size: 33px;
+  }
+
+  h2 {
+    font-size: 22px;
+  }
 }
