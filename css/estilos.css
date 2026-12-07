@@ -296,11 +296,16 @@ footer p {
 /* Hoja clara: se usa en Contexto y Créditos */
 .hoja {
   max-width: 760px;
-  margin: 2.5rem auto;
+  margin: 0 auto 2rem;
+}
+
+.hoja:last-child {
+  margin-bottom: 0;
 }
 
 .hoja header {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.6rem 1rem;
@@ -312,7 +317,7 @@ footer p {
   text-transform: uppercase;
 }
 
-.hoja header span:first-child {
+.hoja header div:first-child {
   color: #A8F730;
 }
 
@@ -320,6 +325,16 @@ footer p {
   padding: 1.5rem;
   background-color: #F4F5F2;
   color: #000000;
+}
+
+.hoja .texto h1 {
+  font-size: 38px;
+}
+
+.hoja .texto h2 {
+  margin-top: 0;
+  margin-bottom: 1rem;
+  font-size: 30px;
 }
 
 .hoja .texto a {
@@ -331,10 +346,28 @@ footer p {
 }
 
 .hoja .texto blockquote {
-  margin: 0 0 1rem;
-  padding-left: 1rem;
-  border-left: 3px solid #000000;
-  font-size: 17px;
+  margin: 1.5rem 0;
+  padding: 0;
+  border: 1px solid #000000;
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.hoja .texto blockquote .fuente {
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  background-color: #000000;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hoja .texto blockquote .frase {
+  margin: 0;
+  padding: 1rem 0.85rem 1.1rem;
+  font-family: "Departure Mono", monospace;
 }
 
 .hoja .cita {
@@ -344,6 +377,108 @@ footer p {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: rgba(0, 0, 0, 0.65);
+}
+
+/* Pregunta guía: bloque negro dentro de la hoja */
+.hoja .pregunta-guia {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background-color: #000000;
+  color: #F4F5F2;
+}
+
+.hoja .pregunta-guia .rotulo {
+  margin-bottom: 0.5rem;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.hoja .pregunta-guia p {
+  margin-bottom: 0;
+  font-family: "Departure Mono", monospace;
+  font-size: 21px;
+  line-height: 1.4;
+}
+
+/* Antecedentes */
+.hoja .referentes {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hoja .referentes li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 1rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.2);
+}
+
+.hoja .referentes .numero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  background-color: #000000;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.08em;
+}
+
+.hoja .referentes strong {
+  display: block;
+  font-family: "Departure Mono", monospace;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.hoja .referentes p {
+  margin-bottom: 0;
+  font-size: 15px;
+}
+
+.hoja .referentes .cita {
+  margin-top: 0.15rem;
+  margin-bottom: 0.4rem;
+  font-size: 11px;
+}
+
+/* Remate de una sección */
+.hoja .remate {
+  margin: 2rem 0 0;
+  padding-top: 1rem;
+  border-top: 3px solid #000000;
+  font-family: "Departure Mono", monospace;
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+/* Cierre y salidas */
+.hoja .cierre {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid #000000;
+}
+
+.hoja .cierre p {
+  margin-bottom: 0.5rem;
+}
+
+.hoja .cierre p:last-child {
+  margin-bottom: 0;
+}
+
+.hoja .fuentes {
+  margin-bottom: 0.4rem;
+  font-size: 13px;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.75);
 }
 
 /* Foco visible */
@@ -392,6 +527,10 @@ a:focus-visible,
   #cierre {
     padding: 2.5rem 0 4rem;
   }
+
+  .hoja {
+    margin: 0 auto 1rem;
+  }
 }
 
 /* Ajustes para pantallas chicas */
@@ -419,5 +558,39 @@ a:focus-visible,
 
   #recorrido li a strong {
     font-size: 18px;
+  }
+
+  .hoja .texto h1 {
+    font-size: 30px;
+  }
+
+  .hoja .texto h2 {
+    font-size: 24px;
+  }
+
+  .hoja .pregunta-guia {
+    padding: 1.1rem;
+  }
+
+  .hoja .pregunta-guia p {
+    font-size: 18px;
+  }
+
+  .hoja .texto blockquote .frase {
+    font-size: 17px;
+  }
+
+  .hoja .referentes li {
+    grid-template-columns: 36px 1fr;
+    gap: 0.75rem;
+  }
+
+  .hoja .referentes .numero {
+    height: 36px;
+    font-size: 12px;
+  }
+
+  .hoja .remate {
+    font-size: 20px;
   }
 }
