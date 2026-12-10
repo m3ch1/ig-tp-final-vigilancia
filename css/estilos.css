@@ -490,6 +490,7 @@ a:focus-visible,
 
 .btn:focus-visible,
 .navbar-toggler:focus-visible,
+.filtro:focus-visible,
 .opcion:focus-visible {
   outline: 2px solid #F4F5F2;
   outline-offset: 3px;
@@ -780,6 +781,160 @@ a:focus-visible,
   font-size: 14px;
 }
 
+/* ==========================================================
+   Galería: Archivo de la mirada (galeria.html)
+   ----------------------------------------------------------
+   Filtros, grilla de tarjetas y panel de detalle.
+   ========================================================== */
+
+#galeria-archivo .intro {
+  max-width: 640px;
+  color: rgba(244, 245, 242, 0.65);
+}
+
+#galeria-archivo .nota {
+  margin: 1.5rem 0 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 14px;
+}
+
+/* Filtros por categoría */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2rem 0 1rem;
+}
+
+.filtro {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(244, 245, 242, 0.25);
+  border-radius: 0;
+  background-color: transparent;
+  color: rgba(244, 245, 242, 0.65);
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.filtro:hover,
+.filtro.activo {
+  border-color: #A8F730;
+  color: #A8F730;
+}
+
+.contador-galeria {
+  margin-bottom: 1.5rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Tarjetas de la grilla */
+.tarjeta-galeria {
+  display: block;
+  height: 100%;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  background-color: #0A0A0A;
+  color: #F4F5F2;
+  text-decoration: none;
+}
+
+.tarjeta-galeria:hover,
+.tarjeta-galeria:focus-visible {
+  border-color: #A8F730;
+  color: #F4F5F2;
+}
+
+.tarjeta-galeria img {
+  object-fit: cover;
+}
+
+.galeria-texto {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.galeria-categoria {
+  margin-bottom: 0.35rem;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.galeria-titulo {
+  margin-bottom: 0.25rem;
+  font-family: "Departure Mono", monospace;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.galeria-anio {
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.5);
+  font-size: 12px;
+}
+
+/* Panel de detalle */
+.detalle-galeria {
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  border-top: 3px solid #A8F730;
+  background-color: #0A0A0A;
+}
+
+.detalle-galeria img {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.detalle-galeria h2 {
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 30px;
+}
+
+.detalle-meta {
+  margin-bottom: 1rem;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+}
+
+.detalle-descripcion,
+.detalle-porque {
+  font-size: 15px;
+}
+
+.detalle-rotulo {
+  margin-bottom: 0.25rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-family: "Departure Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.detalle-porque {
+  padding-left: 1rem;
+  border-left: 3px solid #A8F730;
+}
+
+.detalle-fuente {
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 12px;
+}
+
 /* Ajustes para pantallas chicas (todo el sitio) */
 @media (max-width: 576px) {
   h1 {
@@ -879,5 +1034,13 @@ a:focus-visible,
 
   .frase-final {
     font-size: 20px;
+  }
+
+  .detalle-galeria {
+    padding: 1rem;
+  }
+
+  .detalle-galeria h2 {
+    font-size: 24px;
   }
 }

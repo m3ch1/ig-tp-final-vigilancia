@@ -26,7 +26,7 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 
 ## Funcionalidades
 
-- **Galería interactiva:** _(breve descripción)_
+- **Galería interactiva:** “Archivo de la mirada”: doce fichas sobre el panóptico, el cuerpo, la mirada y la red. Los filtros por categoría muestran u ocultan tarjetas, y cada ficha abre un panel con imagen, autor, año, descripción, fuente, crédito y una línea sobre por qué está en el archivo. Las tarjetas se generan desde un array de objetos en `js/galeria.js`; las obras propias no muestran enlace de fuente.
 - **Formulario de contacto:** _(validación y método de envío)_
 - **Juego o experiencia interactiva:** "El expediente": ocho decisiones cotidianas en las que cada elección agrega datos a un perfil. Al final se muestra la ficha completa con todo lo que se puede saber del visitante.
 - **Consumo de API:** _(qué datos obtiene y cómo los usa)_
@@ -34,7 +34,7 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 
 ## Uso de Inteligencia Artificial
 
-_(Declaración resumida: herramientas, etapas y propósitos. La declaración crítica completa está en el PDF.)_
+Se usó un asistente de IA en OpenCode para comparar tipografías, ordenar el marco teórico, proponer la mecánica del juego y armar la galería. La selección de obras, la verificación de fuentes y las decisiones visuales fueron propias. La declaración crítica completa, con errores y correcciones, está en el PDF de documentación y en `docs/registro-ia.md`.
 
 ## Estructura del repositorio
 
@@ -44,5 +44,5 @@ datos.html, contacto.html, creditos.html
 css/    hoja de estilos propia
 js/     scripts de cada funcionalidad
 img/    imágenes del sitio
-docs/   PDF de documentación y apoyo de la presentación
+docs/   PDF de documentación, apoyo de la presentación y registro de IA
 ```

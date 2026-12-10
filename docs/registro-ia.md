@@ -10,6 +10,7 @@ Anotar cada uso apenas ocurre.
 | 06/12/2026 | Asistente de IA en OpenCode | Contexto y CSS | Pasar el marco teórico a hojas de expediente y revisar que el CSS no quedara complejo | Cuatro hojas (apertura + piezas 01/02/03), citas como fichas y antecedentes numerados | Saqué el plano interactivo y los sellos; citas sin página; corregí especificidad y borré CSS muerto | Propuso diagramas interactivos que no hacían falta; no ve el resultado renderizado, así que verifiqué yo |
 | 10/12/2026 | Asistente de IA en OpenCode | Juego | Armar el juego del sitio con una mecánica simple y explicable, conectada con la temática | “El expediente”: 8 situaciones en HTML, opciones con `data-datos`, JS con objeto, arrays, bucles, condicionales, funciones, eventos y DOM | Dejé el código comentado, saqué la carpeta de pruebas y ajusté el texto para que se entienda sin explicación extra | La propuesta inicial podía crecer de más; tuve que recortar para que fuera fácil de defender |
 | 10/12/2026 | Asistente de IA en OpenCode | CSS del juego | Unificar y simplificar el CSS del juego sin usar cosas que no vimos en clase | Un solo `estilos.css`, sección del juego al final, estilos agrupados y un solo media query de 576px | Saqué fondo cuadriculado, sello, flecha decorativa, animaciones, alturas fijas y scroll interno; no usé variables CSS | La IA tiende a dejar CSS de más; la revisión visual y el criterio de qué era necesario fueron míos |
+| 10/12/2026 | Asistente de IA en OpenCode | Galería | Armar una galería interactiva con 12 imágenes, filtros y panel de detalle; ordenar los datos del documento de imágenes | “Archivo de la mirada”: 12 fichas en un array de objetos, filtros por categoría, detalle con fuente y crédito, foco accesible y obras propias sin enlace; imágenes TIFF/JFIF convertidas a JPG | Recorté categorías y textos; verifiqué fuentes y licencias; ajusté los `alt` y las descripciones; ajusté las fichas de “Bajo Condiciones” a partir del trabajo original de los recintos | La IA no ve la página renderizada; propuso más categorías y efectos; la selección de obras y la verificación de fuentes fueron mías |
 
 ## Entrada 1 — Identidad visual (06/12/2026)
 
@@ -30,7 +31,7 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 3 — Contexto y simplificación del CSS (06/12/2026)
 
-**Commit:** _(pendiente al momento de escribir esta entrada)_
+**Commit:** `f43fdaa`
 
 - **Contenido:** el marco teórico pasó a cuatro hojas separadas, como piezas de un expediente: una apertura, la pieza de Foucault, la de Han y la de antecedentes. Separarlas hizo que la tercera dejara de perderse al final del texto.
 - **Citas:** las fichas llevan el autor y el libro en una barra negra, y la frase en Departure Mono. Saqué los números de página para quedarme solo con autor y obra.
@@ -40,7 +41,7 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 4 — Juego: “El expediente” (10/12/2026)
 
-**Commit:** _(pendiente al momento de escribir esta entrada)_
+**Commit:** `f4e53f9`
 
 - **Mecánica:** el juego propone ocho situaciones cotidianas. En cada una hay que elegir una opción y, según la elección, se suman datos a un expediente lateral. Al final aparece una ficha con el total de decisiones y los datos recolectados.
 - **HTML:** las situaciones están escritas en `juego.html`. Cada botón guarda sus datos en un atributo `data-datos`, separados por `|`, para que el JS los lea al hacer clic.
@@ -51,10 +52,22 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 5 — CSS del juego y simplificación (10/12/2026)
 
-**Commit:** _(pendiente al momento de escribir esta entrada)_
+**Commit:** `f4e53f9` (mismo commit que la entrada 4)
 
 - **Unificación:** los estilos del juego pasaron de `css/juego.css` al final de `css/estilos.css`, para dejar una sola hoja de estilos en todo el sitio. Después se eliminó `css/juego.css` y se quitó su link en `juego.html`.
 - **Recorte visual:** saqué elementos decorativos y reglas que no hacían falta: fondo cuadriculado, sello “Confidencial”, flecha de las opciones, animaciones/transiciones, alturas mínimas fijas y scroll interno del expediente. También se eliminó el bloque `.opciones` porque el layout ya lo resolvía Bootstrap con `d-grid gap-2`.
 - **Simplificación técnica:** agrupé selectores repetidos del juego (borde común y rótulos chicos en mayúsculas), unifiqué el foco visible de `.opcion` con botones y dejé un solo `@media (max-width: 576px)` al final para no romper la cascada. No usé variables CSS ni recursos que no vimos en clase.
 - **Resultado:** `estilos.css` bajó de 890 líneas / 14,6 KB a 883 líneas / 14,3 KB, con menos repetición y la misma apariencia general.
 - **Verificación:** comprobé llaves balanceadas, una prueba completa del juego en escritorio y móvil, y que el reinicio volviera a cero. La decisión de qué recortar y qué mantener fue mía.
+
+## Entrada 6 — Galería: “Archivo de la mirada” (10/12/2026)
+
+**Commit:** _(pendiente: los cambios de la galería todavía no están commiteados)_
+
+- **Concepto:** la galería se organiza como un archivo visual. Doce fichas sobre el panóptico, el cuerpo, la mirada y la red, agrupadas en seis categorías: Arquitectura, Cuerpo, Mirada, Red, Herramientas y Obra propia.
+- **Datos:** cada ficha es un objeto dentro de un array en `js/galeria.js` con número, título, categoría, archivo, texto alternativo, autor, año, fuente, crédito, descripción y una línea sobre por qué está en el archivo.
+- **Interacción:** los filtros muestran u ocultan tarjetas y actualizan el contador; al hacer clic en una tarjeta se abre un panel de detalle con la imagen y los datos. El foco pasa al título del detalle y vuelve a la tarjeta al cerrar. Las obras propias no muestran enlace de fuente.
+- **Imágenes:** los dos TIFF de *Surface Tension* y el JFIF del Presidio Modelo se convirtieron a JPG para que el navegador pueda mostrarlos y para bajar el peso. Después se borraron los originales en esos formatos; las imágenes que usa el sitio quedaron en `img/` como `.png` o `.jpg`.
+- **Obras propias:** las tres fichas de “Bajo Condiciones” corresponden a los recintos de la obra homónima realizada para Informática Aplicada 1. Las descripciones se ajustaron después de revisar el trabajo original: “La pantalla”, “La calle” y “Nosotros mismos”.
+- **Ayuda de la IA:** sirvió para ordenar los datos del documento de imágenes, proponer la estructura de filtros y detalle, y escribir el JS. También para revisar los textos alternativos y detectar imágenes que no estaban en formato web.
+- **Límites de la IA:** no ve la página renderizada y propuso más categorías y efectos de los necesarios. La selección de obras, la verificación de fuentes y licencias, y el recorte de categorías fueron míos.
