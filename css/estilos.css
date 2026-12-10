@@ -489,7 +489,8 @@ a:focus-visible,
 }
 
 .btn:focus-visible,
-.navbar-toggler:focus-visible {
+.navbar-toggler:focus-visible,
+.opcion:focus-visible {
   outline: 2px solid #F4F5F2;
   outline-offset: 3px;
   box-shadow: none;
@@ -533,7 +534,253 @@ a:focus-visible,
   }
 }
 
-/* Ajustes para pantallas chicas */
+/* ==========================================================
+   Juego: El expediente (juego.html)
+   ----------------------------------------------------------
+   Tarjeta de situaciones, panel del expediente y ficha final.
+   ========================================================== */
+
+#juego-expediente .intro {
+  max-width: 640px;
+  color: rgba(244, 245, 242, 0.65);
+}
+
+/* Tarjeta, expediente y ficha comparten el mismo borde */
+.tarjeta-situacion,
+.expediente,
+.ficha {
+  border: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+/* Rótulos chicos en mayúsculas */
+.contador-situacion,
+.expediente .contador,
+.ficha-datos dt,
+.reglas .objetivo span {
+  font-family: "Departure Mono", monospace;
+  text-transform: uppercase;
+}
+
+.contador-situacion {
+  margin-bottom: 0.5rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+}
+
+.ultimo {
+  min-height: 1.5em;
+  margin-bottom: 0.5rem;
+  color: rgba(244, 245, 242, 0.55);
+  font-family: "Departure Mono", monospace;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+/* Solo se ve la situación que tiene la clase activa */
+.situacion {
+  display: none;
+}
+
+.situacion.activa {
+  display: block;
+}
+
+.situacion h2 {
+  max-width: 520px;
+  margin-top: 1rem;
+  margin-bottom: 0.75rem;
+  font-size: 30px;
+}
+
+.texto-situacion {
+  max-width: 520px;
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.7);
+  font-size: 16px;
+}
+
+/* Opciones (el layout lo resuelve Bootstrap con d-grid y gap) */
+.opcion {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid rgba(244, 245, 242, 0.2);
+  border-radius: 0;
+  background-color: #0A0A0A;
+  color: #F4F5F2;
+  font-size: 15px;
+  text-align: left;
+}
+
+.opcion:hover {
+  border-color: #A8F730;
+  color: #A8F730;
+}
+
+/* Expediente lateral */
+.expediente {
+  height: 100%;
+  background-color: #0A0A0A;
+}
+
+.expediente h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.expediente .contador {
+  color: #A8F730;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+}
+
+.expediente .contador span {
+  font-size: 22px;
+}
+
+.expediente .vacio {
+  margin: 1rem 0 0;
+  color: rgba(244, 245, 242, 0.4);
+  font-size: 14px;
+}
+
+.lista-expediente {
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lista-expediente li,
+.lista-final li {
+  display: flex;
+  gap: 0.5rem;
+  font-size: 14px;
+}
+
+.lista-expediente li {
+  gap: 0.6rem;
+  padding: 0.55rem 0;
+  border-top: 1px solid rgba(244, 245, 242, 0.14);
+}
+
+.lista-expediente li::before,
+.lista-final li::before {
+  content: "+";
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+/* Ficha final */
+.ficha {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 2.5rem;
+  border-top: 3px solid #A8F730;
+}
+
+.ficha h2 {
+  margin-top: 0.25rem;
+  margin-bottom: 1rem;
+  font-size: 34px;
+}
+
+.ficha-datos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 1.5rem 0;
+  padding: 1rem 0;
+  border-top: 1px solid rgba(244, 245, 242, 0.18);
+  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.ficha-datos dt {
+  margin-bottom: 0.15rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-size: 10px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.ficha-datos dd {
+  margin-bottom: 0;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.lista-final {
+  margin: 0.75rem 0 2rem;
+  padding: 0;
+  columns: 2;
+  column-gap: 2rem;
+  list-style: none;
+}
+
+.lista-final li {
+  break-inside: avoid;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(244, 245, 242, 0.1);
+}
+
+.frase-final {
+  margin: 0 0 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 3px solid #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 26px;
+  line-height: 1.3;
+}
+
+.frase-final span {
+  color: #E727CD;
+}
+
+/* Reglas, objetivo y modo de uso */
+.reglas {
+  max-width: 760px;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.reglas h2 {
+  margin-top: 0;
+}
+
+.reglas .objetivo {
+  margin: 1rem 0 1.25rem;
+  padding: 0.75rem 1rem;
+  border-left: 3px solid #A8F730;
+  background-color: #0A0A0A;
+  font-size: 15px;
+}
+
+.reglas .objetivo span {
+  display: block;
+  margin-bottom: 0.2rem;
+  color: #A8F730;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+}
+
+.reglas ol {
+  padding-left: 1.2rem;
+}
+
+.reglas li {
+  margin-bottom: 0.5rem;
+}
+
+.reglas .nota {
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 14px;
+}
+
+/* Ajustes para pantallas chicas (todo el sitio) */
 @media (max-width: 576px) {
   h1 {
     font-size: 33px;
@@ -591,6 +838,46 @@ a:focus-visible,
   }
 
   .hoja .remate {
+    font-size: 20px;
+  }
+
+  .tarjeta-situacion {
+    padding: 1.25rem !important;
+  }
+
+  .situacion h2 {
+    font-size: 24px;
+  }
+
+  .ficha {
+    padding: 1.25rem;
+  }
+
+  .ficha h2 {
+    font-size: 26px;
+  }
+
+  .ficha-datos {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .ficha-datos div {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .ficha-datos dt {
+    margin-bottom: 0;
+  }
+
+  .lista-final {
+    columns: 1;
+  }
+
+  .frase-final {
     font-size: 20px;
   }
 }

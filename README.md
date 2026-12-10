@@ -28,7 +28,7 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 
 - **Galería interactiva:** _(breve descripción)_
 - **Formulario de contacto:** _(validación y método de envío)_
-- **Juego o experiencia interactiva:** _(breve descripción)_
+- **Juego o experiencia interactiva:** "El expediente": ocho decisiones cotidianas en las que cada elección agrega datos a un perfil. Al final se muestra la ficha completa con todo lo que se puede saber del visitante.
 - **Consumo de API:** _(qué datos obtiene y cómo los usa)_
 - **Otras:** _(si corresponde)_
 
