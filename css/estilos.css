@@ -312,6 +312,30 @@ footer p {
   font-size: 12px;
 }
 
+.bajada-contacto {
+  max-width: 620px;
+  margin-bottom: 2rem;
+  font-size: 18px;
+}
+
+.cierre-contacto {
+  max-width: 620px;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 14px;
+}
+
+.contacto-bloque {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid #A8F730;
+}
+
+.contacto-bloque h2 {
+  margin-top: 0;
+}
+
 .estado-formulario {
   margin-top: 1rem;
   padding-left: 0.75rem;

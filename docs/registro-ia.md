@@ -64,7 +64,7 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 6 — Galería: “Archivo de la mirada” (10/12/2026)
 
-**Commit:** `4a3439a` (desarrollo de la galería) y `ecf265f` (ajustes de contenido); los retoques de `galeria.html` de esta ronda quedan en el próximo commit.
+**Commit:** `4a3439a` (desarrollo de la galería) y `ecf265f` (ajustes de contenido)
 
 - **Concepto:** la galería se organiza como un archivo visual. Doce fichas sobre el panóptico, el cuerpo, la mirada y la red, agrupadas en seis categorías: Arquitectura, Cuerpo, Mirada, Red, Herramientas y Obra propia.
 - **Datos:** cada ficha es un objeto dentro de un array en `js/galeria.js` con número, título, categoría, archivo, texto alternativo, autor, año, fuente, crédito, descripción y una línea sobre por qué está en el archivo.
@@ -87,7 +87,7 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 8 — Formulario de contacto: validación y envío (10/12/2026)
 
-**Commit:** _(pendiente)_
+**Commit:** `5450d84`
 
 - **Qué se agregó:** validación en JavaScript de los cuatro campos, mensajes de error visibles debajo de cada uno, corrección en vivo y envío externo con Formspree sin recargar la página.
 - **Reglas:** el nombre admite entre 2 y 60 caracteres, solo letras (con acentos y ñ), espacios y guiones; el correo se controla con una expresión regular; el asunto pide entre 3 y 80 caracteres; el mensaje, entre 10 y 1000.
