@@ -737,8 +737,14 @@ a:focus-visible,
   line-height: 1.3;
 }
 
-.frase-final span {
+.frase-final .frase-remate {
   color: #E727CD;
+}
+
+/* Typewriter agrega su propio cursor; lo ocultamos para que no
+   quede una barrita parpadeante al terminar la frase. */
+.frase-final .Typewriter__cursor {
+  display: none;
 }
 
 /* Reglas, objetivo y modo de uso */

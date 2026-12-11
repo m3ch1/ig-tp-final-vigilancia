@@ -37,6 +37,7 @@ const listaFinal = document.getElementById("lista-final");
 const finalDecisiones = document.getElementById("final-decisiones");
 const finalDatos = document.getElementById("final-datos");
 const botonReiniciar = document.getElementById("boton-reiniciar");
+const fraseFinal = document.querySelector(".frase-final");
 
 /* ------------------------------------------------------------
    2. Estado de la partida
@@ -51,6 +52,16 @@ const perfil = {
 };
 
 let indice = 0;
+
+// Guarda la animación de la frase final para poder cortarla
+// si se reinicia la partida antes de que termine de escribir.
+let maquinaFraseFinal = null;
+
+// La frase final se escribe en dos partes: la introducción y el
+// remate en magenta, con una pausa breve entre las dos.
+const primeraFraseFinal = "Esto es lo que se puede saber de vos.";
+const remateFraseFinal = '<br><span class="frase-remate">Lo construiste vos.</span>';
+const htmlFraseFinal = primeraFraseFinal + remateFraseFinal;
 
 /* ------------------------------------------------------------
    3. Eventos
@@ -122,6 +133,48 @@ function agregarDato(dato) {
   lista.appendChild(item);
 }
 
+/* ------------------------------------------------------------
+   4.1 Frase final con Typewriter
+   La frase ya está escrita en el HTML. Si la librería no cargó
+   o el usuario pidió menos movimiento, queda completa y quieta.
+   Si Typewriter está disponible, se escribe al mostrar la ficha.
+   ------------------------------------------------------------ */
+
+function detenerFraseFinal() {
+  if (maquinaFraseFinal) {
+    maquinaFraseFinal.stop();
+    maquinaFraseFinal = null;
+  }
+}
+
+function escribirFraseFinal() {
+  // Cortamos una animación anterior y dejamos la frase completa.
+  detenerFraseFinal();
+  fraseFinal.innerHTML = htmlFraseFinal;
+
+  // Respetamos la preferencia del sistema por menos movimiento.
+  const menosMovimiento =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Si la librería no cargó, la frase ya quedó escrita arriba.
+  if (menosMovimiento || typeof Typewriter === "undefined") {
+    return;
+  }
+
+  // Vaciamos la frase para que no parpadee completa antes de escribirse.
+  fraseFinal.innerHTML = "";
+
+  maquinaFraseFinal = new Typewriter(fraseFinal, {
+    delay: 45,
+    cursor: ""
+  });
+  maquinaFraseFinal
+    .typeString(primeraFraseFinal)
+    .pauseFor(350)
+    .typeString(remateFraseFinal)
+    .start();
+}
+
 /* Arma y muestra la ficha final con el perfil completo. */
 function mostrarFinal() {
   // Ocultamos el juego y las reglas; mostramos la ficha.
@@ -145,6 +198,9 @@ function mostrarFinal() {
 
   // Movemos el foco al título de la ficha.
   document.getElementById("titulo-final").focus();
+
+  // Escribimos la frase de cierre, si Typewriter está disponible.
+  escribirFraseFinal();
 }
 
 /* Deja todo como al principio para jugar otra vez. */
@@ -170,6 +226,10 @@ function reiniciar() {
     situaciones[i].classList.remove("activa");
   }
   situaciones[0].classList.add("activa");
+
+  // Cortamos la animación y dejamos la frase completa.
+  detenerFraseFinal();
+  fraseFinal.innerHTML = htmlFraseFinal;
 
   // Ocultamos la ficha final y mostramos el juego otra vez.
   pantallaFinal.hidden = true;

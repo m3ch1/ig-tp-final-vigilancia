@@ -108,7 +108,7 @@ const fichas = [
     anio: "2020s",
     fuente: "https://en.wikipedia.org/wiki/Flock_Safety",
     credito: "Wikimedia Commons",
-    descripcion: "Una cámara de lectura automática de matrículas. No graba video: lee patentes, las compara con bases de datos y envía alertas.",
+    descripcion: "Una cámara de lectura automática de matrículas. No graba video: lee patentes, las compara con bases de datos y envía alertas. En la imagen, varias personas son rastreadas por una cámara PTZ (“Multiple individuals being tracked by a PTZ camera”).",
     porQue: "La torre ya no es un edificio. Es una red de cámaras en cada esquina, conectadas a una base de datos nacional."
   },
   {
@@ -121,7 +121,7 @@ const fichas = [
     anio: "2020s",
     fuente: "https://commons.wikimedia.org/wiki/Special:Redirect/page/196089200",
     credito: "Dominio público, Wikimedia Commons",
-    descripcion: "La misma empresa, otra capa: análisis de video con IA para cobertura 24/7 sin personal extra.",
+    descripcion: "La misma empresa, otra capa: análisis de video con IA para cobertura 24/7 sin personal extra. En la imagen, una persona es rastreada automáticamente por una cámara PTZ de Flock (“An individual being automatically tracked by a Flock PTZ camera”).",
     porQue: "El hardware es el ojo. El software es el cerebro que decide qué es “persona”, qué es “vehículo” y qué es “sospechoso”."
   },
   {
