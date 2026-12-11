@@ -22,15 +22,12 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 - Framework CSS: Bootstrap 5.3.3
 - Librería JavaScript: Typewriter
 - Servicio de envío del formulario: Formspree
-- API pública: ipwho.is
 
 ## Funcionalidades
 
 - **Galería interactiva:** “Archivo de la mirada”: doce fichas sobre el panóptico, el cuerpo, la mirada y la red. Los filtros por categoría muestran u ocultan tarjetas, y cada ficha abre un panel con imagen, autor, año, descripción, fuente, crédito y una línea sobre por qué está en el archivo. Las tarjetas se generan desde un array de objetos en `js/galeria.js`; las obras propias no muestran enlace de fuente.
 - **Formulario de contacto:** _(validación y método de envío)_
 - **Juego o experiencia interactiva:** "El expediente": ocho decisiones cotidianas en las que cada elección agrega datos a un perfil. Al final se muestra la ficha completa con todo lo que se puede saber del visitante.
-- **Consumo de API:** _(qué datos obtiene y cómo los usa)_
-- **Otras:** _(si corresponde)_
 
 ## Uso de Inteligencia Artificial
 
@@ -40,7 +37,7 @@ Se usó un asistente de IA en OpenCode para comparar tipografías, ordenar el ma
 
 ```
 index.html, contexto.html, galeria.html, juego.html,
-datos.html, contacto.html, creditos.html
+contacto.html, creditos.html
 css/    hoja de estilos propia
 js/     scripts de cada funcionalidad
 img/    imágenes del sitio
