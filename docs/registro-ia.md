@@ -11,7 +11,8 @@ Anotar cada uso apenas ocurre.
 | 10/12/2026 | Asistente de IA en OpenCode | Juego | Armar el juego del sitio con una mecánica simple y explicable, conectada con la temática | “El expediente”: 8 situaciones en HTML, opciones con `data-datos`, JS con objeto, arrays, bucles, condicionales, funciones, eventos y DOM | Dejé el código comentado, saqué la carpeta de pruebas y ajusté el texto para que se entienda sin explicación extra | La propuesta inicial podía crecer de más; tuve que recortar para que fuera fácil de defender |
 | 10/12/2026 | Asistente de IA en OpenCode | CSS del juego | Unificar y simplificar el CSS del juego sin usar cosas que no vimos en clase | Un solo `estilos.css`, sección del juego al final, estilos agrupados y un solo media query de 576px | Saqué fondo cuadriculado, sello, flecha decorativa, animaciones, alturas fijas y scroll interno; no usé variables CSS | La IA tiende a dejar CSS de más; la revisión visual y el criterio de qué era necesario fueron míos |
 | 10/12/2026 | Asistente de IA en OpenCode | Galería | Armar una galería interactiva con 12 imágenes, filtros y panel de detalle; ordenar los datos del documento de imágenes | “Archivo de la mirada”: 12 fichas en un array de objetos, filtros por categoría, detalle con fuente y crédito, foco accesible y obras propias sin enlace; imágenes TIFF/JFIF convertidas a JPG | Recorté categorías y textos; verifiqué fuentes y licencias; ajusté los `alt` y las descripciones; ajusté las fichas de “Bajo Condiciones” a partir del trabajo original de los recintos | La IA no ve la página renderizada; propuso más categorías y efectos; la selección de obras y la verificación de fuentes fueron mías |
-| 10/12/2026 | Asistente de IA en OpenCode | Cierre del juego | Integrar Typewriter en el informe final sin retrasar la lectura | Las dos líneas del cierre escritas al mostrar la ficha, con una pausa antes del remate en magenta; respaldo estático y respeto por “reducir movimiento”; reinicio que corta la animación | Primero escribí solo la segunda línea; después sumé la primera a pedido del usuario. Fijé la versión 3.3.0 del CDN y oculté el cursor de la librería | El README ya declaraba Typewriter pero el código no la usaba; la IA no ve el render, así que la prueba la hice en Edge headless |
+| 10/12/2026 | Asistente de IA en OpenCode | Cierre del juego | Integrar Typewriter en el informe final sin retrasar la lectura | Las dos líneas del cierre escritas al mostrar la ficha, con una pausa antes del remate en magenta; reinicio que corta la animación | Primero escribí solo la segunda línea; después sumé la primera a pedido del usuario. Fijé la versión 3.3.0 del CDN y oculté el cursor de la librería | El README ya declaraba Typewriter pero el código no la usaba; la IA no ve el render, así que la prueba la hice en Edge headless |
+| 10/12/2026 | Asistente de IA en OpenCode | Formulario de contacto | Validar los cuatro campos y enviar sin `mailto` | Validación en JS, errores visibles, corrección en vivo, foco en el primer error y envío con `fetch` a Formspree | Recorté agregados que no pedía la consigna y ajusté la regla del nombre | La IA propuso piezas que después había que explicar; la cuenta de Formspree y la verificación visual fueron mías |
 
 ## Entrada 1 — Identidad visual (06/12/2026)
 
@@ -63,7 +64,7 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 6 — Galería: “Archivo de la mirada” (10/12/2026)
 
-**Commit:** _(pendiente: los cambios de la galería todavía no están commiteados)_
+**Commit:** `4a3439a` (desarrollo de la galería) y `ecf265f` (ajustes de contenido); los retoques de `galeria.html` de esta ronda quedan en el próximo commit.
 
 - **Concepto:** la galería se organiza como un archivo visual. Doce fichas sobre el panóptico, el cuerpo, la mirada y la red, agrupadas en seis categorías: Arquitectura, Cuerpo, Mirada, Red, Herramientas y Obra propia.
 - **Datos:** cada ficha es un objeto dentro de un array en `js/galeria.js` con número, título, categoría, archivo, texto alternativo, autor, año, fuente, crédito, descripción y una línea sobre por qué está en el archivo.
@@ -76,10 +77,22 @@ Anotar cada uso apenas ocurre.
 
 ## Entrada 7 — Typewriter en el cierre del juego (10/12/2026)
 
-**Commit:** _(pendiente)_
+**Commit:** `ecf265f`
 
 - **Qué se agregó:** las dos líneas del cierre se escriben con Typewriter: primero “Esto es lo que se puede saber de vos.”, después una pausa y por último el remate “Lo construiste vos.” en magenta.
 - **Integración:** `juego.html` carga `typewriter-effect@3.3.0` desde jsDelivr antes de `js/juego.js`. En `mostrarFinal()` se llama a `escribirFraseFinal()`; en `reiniciar()` se corta la animación y se restaura la frase completa.
-- **Respaldos:** si la librería no carga, si el usuario tiene JS desactivado o si el sistema pide menos movimiento, las dos líneas se ven completas y quietas. El texto sigue escrito en el HTML y el remate conserva su clase para mantener el magenta.
-- **Accesibilidad:** no se agregaron atributos ARIA; el foco sigue yendo al título de la ficha. El cursor de Typewriter queda vacío y además se oculta con CSS para que no aparezca una barrita al terminar.
+- **Respaldo:** las dos líneas ya están escritas en `juego.html`; Typewriter las borra y las vuelve a escribir al mostrar la ficha. Si el CDN no carga, la frase del HTML queda visible, pero `new Typewriter` produce un error en la consola. El remate conserva su clase para mantener el magenta.
+- **Accesibilidad:** El cursor de Typewriter queda vacío y además se oculta con CSS para que no aparezca una barrita al terminar.
 - **Límites de la IA:** la propuesta inicial era escribir solo la segunda línea para no demorar la lectura; el usuario pidió sumar la primera. La verificación visual final queda de mi lado.
+
+## Entrada 8 — Formulario de contacto: validación y envío (10/12/2026)
+
+**Commit:** _(pendiente)_
+
+- **Qué se agregó:** validación en JavaScript de los cuatro campos, mensajes de error visibles debajo de cada uno, corrección en vivo y envío externo con Formspree sin recargar la página.
+- **Reglas:** el nombre admite entre 2 y 60 caracteres, solo letras (con acentos y ñ), espacios y guiones; el correo se controla con una expresión regular; el asunto pide entre 3 y 80 caracteres; el mensaje, entre 10 y 1000.
+- **Envío:** el `action` del formulario apunta al endpoint de Formspree (`https://formspree.io/f/xbgygjpy`). Al enviar, `js/formulario.js` valida todo, manda los datos con `fetch` y pide la respuesta en JSON para no salir de la página. La variable `enviando` evita que un doble clic dispare dos peticiones; el botón no cambia de texto ni se deshabilita.
+- **Errores:** si un campo no cumple, se marca en magenta y el texto explica cómo corregirlo; el foco va al primer campo con error. Si falla la conexión o el servidor, se informa sin borrar lo escrito. Si el envío sale bien, se vacía el formulario y aparece la confirmación.
+- **Respaldo:** el formulario mantiene `method="post"` y el `action` real, así que sin JavaScript se envía igual de forma tradicional. No se agregaron atributos ARIA; los mensajes son texto visible.
+- **Documentación:** el método de envío quedó explicado en el README, con el servicio y el endpoint.
+- **Límites de la IA:** la IA propuso las reglas y la estructura del código; la cuenta de Formspree, la activación por correo y la verificación visual final son del usuario. El endpoint es público por diseño, no una credencial privada.

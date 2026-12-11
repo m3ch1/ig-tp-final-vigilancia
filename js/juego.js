@@ -135,9 +135,8 @@ function agregarDato(dato) {
 
 /* ------------------------------------------------------------
    4.1 Frase final con Typewriter
-   La frase ya está escrita en el HTML. Si la librería no cargó
-   o el usuario pidió menos movimiento, queda completa y quieta.
-   Si Typewriter está disponible, se escribe al mostrar la ficha.
+   La frase ya está escrita en el HTML. Typewriter la borra y la
+   vuelve a escribir cuando se muestra la ficha final.
    ------------------------------------------------------------ */
 
 function detenerFraseFinal() {
@@ -148,22 +147,11 @@ function detenerFraseFinal() {
 }
 
 function escribirFraseFinal() {
-  // Cortamos una animación anterior y dejamos la frase completa.
+  // Cortamos una animación anterior.
   detenerFraseFinal();
-  fraseFinal.innerHTML = htmlFraseFinal;
 
-  // Respetamos la preferencia del sistema por menos movimiento.
-  const menosMovimiento =
-    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  // Si la librería no cargó, la frase ya quedó escrita arriba.
-  if (menosMovimiento || typeof Typewriter === "undefined") {
-    return;
-  }
-
-  // Vaciamos la frase para que no parpadee completa antes de escribirse.
-  fraseFinal.innerHTML = "";
-
+  // El constructor de Typewriter vacía el contenedor y crea el
+  // cursor; después se encolan las dos partes de la frase.
   maquinaFraseFinal = new Typewriter(fraseFinal, {
     delay: 45,
     cursor: ""
@@ -199,7 +187,7 @@ function mostrarFinal() {
   // Movemos el foco al título de la ficha.
   document.getElementById("titulo-final").focus();
 
-  // Escribimos la frase de cierre, si Typewriter está disponible.
+  // Escribimos la frase de cierre.
   escribirFraseFinal();
 }
 

@@ -26,8 +26,8 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 ## Funcionalidades
 
 - **Galería interactiva:** “Archivo de la mirada”: doce fichas sobre el panóptico, el cuerpo, la mirada y la red. Los filtros por categoría muestran u ocultan tarjetas, y cada ficha abre un panel con imagen, autor, año, descripción, fuente, crédito y una línea sobre por qué está en el archivo. Las tarjetas se generan desde un array de objetos en `js/galeria.js`; las obras propias no muestran enlace de fuente.
-- **Formulario de contacto:** _(validación y método de envío)_
-- **Juego o experiencia interactiva:** "El expediente": ocho decisiones cotidianas en las que cada elección agrega datos a un perfil. Al final se muestra la ficha completa con todo lo que se puede saber del visitante. Las dos líneas del cierre se escriben con Typewriter, con una pausa antes del remate en magenta; si la librería no carga o el sistema pide menos movimiento, aparecen completas.
+- **Formulario de contacto:** validación en JavaScript de nombre, correo, asunto y mensaje, con mensajes de error visibles y corrección en vivo. El envío se hace con `fetch` al servicio Formspree (endpoint `https://formspree.io/f/xbgygjpy`) sin salir de la página; si el JavaScript no carga, el `action` del formulario permite el POST directo.
+- **Juego o experiencia interactiva:** "El expediente": ocho decisiones cotidianas en las que cada elección agrega datos a un perfil. Al final se muestra la ficha completa con todo lo que se puede saber del visitante. Las dos líneas del cierre se escriben con Typewriter, con una pausa antes del remate en magenta.
 
 ## Uso de Inteligencia Artificial
 

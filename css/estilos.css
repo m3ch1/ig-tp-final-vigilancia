@@ -293,6 +293,48 @@ footer p {
   color: rgba(244, 245, 242, 0.4);
 }
 
+.form-control.campo-invalido,
+.form-control.campo-invalido:focus {
+  border-color: #E727CD;
+}
+
+.error-campo {
+  margin: 0.35rem 0 0;
+  color: #E727CD;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nota-formulario {
+  margin-bottom: 1.25rem;
+  color: rgba(244, 245, 242, 0.55);
+  font-size: 12px;
+}
+
+.estado-formulario {
+  margin-top: 1rem;
+  padding-left: 0.75rem;
+  font-family: "Departure Mono", monospace;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.estado-formulario:empty {
+  margin-top: 0;
+  padding-left: 0;
+}
+
+.estado-formulario.exito {
+  border-left: 3px solid #A8F730;
+  color: #A8F730;
+}
+
+.estado-formulario.fallo {
+  border-left: 3px solid #E727CD;
+  color: #E727CD;
+}
+
 /* Hoja clara: se usa en Contexto y Créditos */
 .hoja {
   max-width: 760px;

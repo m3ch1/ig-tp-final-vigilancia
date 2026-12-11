@@ -37,27 +37,31 @@
     <h1>Contacto</h1>
     <section>
       <h2>Escribinos</h2>
-      <!-- TODO: definir el servicio de envío (action) y documentarlo en el README y el PDF -->
-      <form id="formulario-contacto" method="post" novalidate>
+      <p class="nota-formulario">Todos los campos son obligatorios. Los datos se envían a través del servicio Formspree.</p>
+      <form id="formulario-contacto" action="https://formspree.io/f/xbgygjpy" method="post" novalidate>
         <div class="mb-3">
           <label class="form-label" for="nombre">Nombre</label>
-          <input class="form-control" type="text" id="nombre" name="nombre" required>
+          <input class="form-control" type="text" id="nombre" name="nombre" maxlength="60" required>
+          <p class="error-campo" id="error-nombre" hidden></p>
         </div>
         <div class="mb-3">
           <label class="form-label" for="email">Correo electrónico</label>
-          <input class="form-control" type="email" id="email" name="email" required>
+          <input class="form-control" type="email" id="email" name="email" maxlength="100" required>
+          <p class="error-campo" id="error-email" hidden></p>
         </div>
         <div class="mb-3">
           <label class="form-label" for="asunto">Asunto</label>
-          <input class="form-control" type="text" id="asunto" name="asunto" required>
+          <input class="form-control" type="text" id="asunto" name="asunto" maxlength="80" required>
+          <p class="error-campo" id="error-asunto" hidden></p>
         </div>
         <div class="mb-3">
           <label class="form-label" for="mensaje">Mensaje</label>
-          <textarea class="form-control" id="mensaje" name="mensaje" rows="5" required></textarea>
+          <textarea class="form-control" id="mensaje" name="mensaje" rows="5" maxlength="1000" required></textarea>
+          <p class="error-campo" id="error-mensaje" hidden></p>
         </div>
         <button class="btn btn-primary" type="submit">Enviar</button>
       </form>
-      <div id="estado-formulario" class="mt-3"></div>
+      <div class="estado-formulario" id="estado-formulario"></div>
     </section>
   </main>
 
