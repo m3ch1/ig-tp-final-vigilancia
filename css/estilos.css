@@ -359,7 +359,115 @@ footer p {
   color: #E727CD;
 }
 
-/* Hoja clara: se usa en Contexto y Créditos */
+/* Créditos (creditos.html) */
+.creditos-contenido {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.creditos-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-top: 3px solid #A8F730;
+  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.creditos-encabezado .etiqueta:last-child {
+  color: rgba(244, 245, 242, 0.65);
+}
+
+.creditos-bajada {
+  max-width: 620px;
+  margin-bottom: 2.5rem;
+  font-size: 18px;
+}
+
+.creditos-bloque {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid #A8F730;
+}
+
+.creditos-bloque h2 {
+  margin-top: 0;
+}
+
+.creditos-titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.creditos-numero {
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.creditos-datos {
+  margin-bottom: 0;
+}
+
+.creditos-datos dt {
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.creditos-datos dd {
+  margin-bottom: 0.9rem;
+}
+
+.creditos-datos dd:last-child {
+  margin-bottom: 0;
+}
+
+.creditos-grupo {
+  padding: 1.25rem;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  background-color: rgba(244, 245, 242, 0.03);
+}
+
+.creditos-grupo + .creditos-grupo {
+  margin-top: 1rem;
+}
+
+.creditos-grupo h3 {
+  margin-top: 0;
+}
+
+.creditos-grupo > :last-child {
+  margin-bottom: 0;
+}
+
+.creditos-grupo ul {
+  padding-left: 1.2rem;
+}
+
+.creditos-grupo li::marker {
+  color: #A8F730;
+}
+
+.creditos-grupo li + li {
+  margin-top: 0.4rem;
+}
+
+.creditos-nota {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
+  border-left: 3px solid #A8F730;
+  background-color: rgba(244, 245, 242, 0.04);
+  color: rgba(244, 245, 242, 0.75);
+}
+
+/* Hoja clara: se usa en Contexto */
 .hoja {
   max-width: 760px;
   margin: 0 auto 2rem;

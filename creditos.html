@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Datos de la autora, la materia y la universidad.">
+  <meta name="description" content="Datos de la autora, la materia, la universidad y los recursos utilizados.">
   <title>Créditos | Nadie sostiene la torre</title>
   <link rel="icon" type="image/png" href="img/icono.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
@@ -35,19 +35,83 @@
   </header>
 
   <main class="container py-5 flex-grow-1">
-    <h1>Créditos</h1>
-    <section>
-      <h2>Autora</h2>
-      <p>Mercedes Velázquez</p>
-    </section>
-    <section>
-      <h2>Materia y universidad</h2>
-      <p>Informática General (2026), Universidad Nacional de las Artes (UNA).</p>
-    </section>
-    <section>
-      <h2>Recursos utilizados</h2>
-      <!-- TODO: fuentes de textos, imágenes, audios, videos, librerías y framework -->
-    </section>
+    <div class="creditos-contenido">
+      <div class="creditos-encabezado">
+        <p class="etiqueta mb-0">Ficha técnica</p>
+        <p class="etiqueta mb-0">UNA ⊹ 2026</p>
+      </div>
+
+      <h1 class="mt-4">Créditos</h1>
+      <p class="creditos-bajada">Quién hizo el sitio, para qué materia y con qué recursos.</p>
+
+      <section class="creditos-bloque">
+        <div class="creditos-titulo">
+          <span class="creditos-numero">01</span>
+          <h2>Datos</h2>
+        </div>
+
+        <dl class="row creditos-datos">
+          <dt class="col-sm-3">Autora</dt>
+          <dd class="col-sm-9">Mercedes Velázquez</dd>
+
+          <dt class="col-sm-3">Materia</dt>
+          <dd class="col-sm-9">Informática General</dd>
+
+          <dt class="col-sm-3">Carrera</dt>
+          <dd class="col-sm-9">Artes Multimediales</dd>
+
+          <dt class="col-sm-3">Universidad</dt>
+          <dd class="col-sm-9">Universidad Nacional de las Artes (UNA)</dd>
+
+          <dt class="col-sm-3">Año</dt>
+          <dd class="col-sm-9">2026</dd>
+        </dl>
+      </section>
+
+      <section class="creditos-bloque">
+        <div class="creditos-titulo">
+          <span class="creditos-numero">02</span>
+          <h2>Recursos utilizados</h2>
+        </div>
+
+        <div class="creditos-grupo">
+          <h3>Textos</h3>
+          <p>Foucault, M. (2002). <em>Vigilar y castigar: nacimiento de la prisión</em> (A. Garzón del Camino, Trad.). Siglo XXI Editores Argentina.</p>
+          <p>Han, B.-C. (2013). <em>La sociedad de la transparencia</em> (R. Gabás, Trad.). Herder.</p>
+        </div>
+
+        <div class="creditos-grupo">
+          <h3>Imágenes</h3>
+          <ul>
+            <li><a href="https://www.worldhistory.org/image/18477/benthams-panopticon/">Plano del Panóptico</a> (Jeremy Bentham, 1791). World History Encyclopedia.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/2410607">Presidio Modelo, Isla de la Juventud</a> (Friman, s. XX). Wikimedia Commons, CC BY-SA 3.0.</li>
+            <li><a href="https://contemporary.burlington.org.uk/journal/journal/life-inside-a-system-eco-critical-stances-in-the-art-of-luis-fernando-benedit-196872">Fitotrón</a> (1972) y <a href="https://contemporary.burlington.org.uk/journal/journal/life-inside-a-system-eco-critical-stances-in-the-art-of-luis-fernando-benedit-196872">Biotrón</a> (1970), de Luis Fernando Benedit. Burlington Contemporary.</li>
+            <li><a href="https://www.lozano-hemmer.com/surface_tension.php">Surface Tension, Hong Kong</a> (1992/2023) y <a href="https://www.lozano-hemmer.com/surface_tension.php">Buenos Aires</a> (1992/2012), de Rafael Lozano-Hemmer. © Rafael Lozano-Hemmer, cortesía del artista.</li>
+            <li><a href="https://en.wikipedia.org/wiki/Flock_Safety">Cámara Flock Safety</a> (2020s). Wikimedia Commons.</li>
+            <li><a href="https://commons.wikimedia.org/wiki/Special:Redirect/page/196089200">Flock Safety, análisis de video con IA</a> (2020s). Dominio público, Wikimedia Commons.</li>
+            <li><a href="https://coveryourtracks.eff.org/">Huella digital</a> (2026). Visualización propia a partir de EFF, Cover Your Tracks; diseño asistido por IA y ajustado por la autora.</li>
+            <li>Bajo Condiciones, recintos 1, 2 y 3 (2025–2026). Mercedes Velázquez.</li>
+          </ul>
+        </div>
+
+        <div class="creditos-grupo">
+          <h3>Herramientas y librerías</h3>
+          <ul>
+            <li><a href="https://getbootstrap.com/">Bootstrap 5.3.3</a>, framework CSS y JS (MIT).</li>
+            <li><a href="https://github.com/tameemsafi/typewriterjs">Typewriter-effect 3.3.0</a>, librería JS del cierre del juego (MIT).</li>
+            <li><a href="https://departuremono.com/">Departure Mono</a>, tipografía de títulos, menú y etiquetas (SIL OFL 1.1).</li>
+            <li><a href="https://fonts.google.com/specimen/Source+Code+Pro">Source Code Pro</a>, tipografía del cuerpo (SIL OFL 1.1).</li>
+            <li><a href="https://formspree.io/">Formspree</a>, servicio de envío del formulario.</li>
+          </ul>
+          <p class="small text-secondary">Bootstrap y Typewriter se cargan desde jsDelivr; las tipografías, desde Fontsource y Google Fonts.</p>
+        </div>
+      </section>
+
+      <div class="creditos-nota">
+        <p class="etiqueta mb-2">Nota</p>
+        <p class="mb-0">Las fuentes de cada imagen de la galería están enlazadas en esta página. Si falta alguna, se puede avisar desde <a href="contacto.html">Contacto</a>.</p>
+      </div>
+    </div>
   </main>
 
   <footer class="mt-auto">
