@@ -23,20 +23,20 @@
 const situaciones = document.querySelectorAll(".situacion");
 const opciones = document.querySelectorAll(".opcion");
 
-const contadorSituacion = document.getElementById("contador-situacion");
-const ultimo = document.getElementById("ultimo");
+const contadorSituacion = document.querySelector("#contador-situacion");
+const ultimo = document.querySelector("#ultimo");
 
-const lista = document.getElementById("lista-expediente");
-const contadorDatos = document.getElementById("contador-datos");
-const vacio = document.getElementById("expediente-vacio");
+const lista = document.querySelector("#lista-expediente");
+const contadorDatos = document.querySelector("#contador-datos");
+const vacio = document.querySelector("#expediente-vacio");
 
-const juego = document.getElementById("juego");
-const reglas = document.getElementById("reglas");
-const pantallaFinal = document.getElementById("pantalla-final");
-const listaFinal = document.getElementById("lista-final");
-const finalDecisiones = document.getElementById("final-decisiones");
-const finalDatos = document.getElementById("final-datos");
-const botonReiniciar = document.getElementById("boton-reiniciar");
+const juego = document.querySelector("#juego");
+const reglas = document.querySelector("#reglas");
+const pantallaFinal = document.querySelector("#pantalla-final");
+const listaFinal = document.querySelector("#lista-final");
+const finalDecisiones = document.querySelector("#final-decisiones");
+const finalDatos = document.querySelector("#final-datos");
+const botonReiniciar = document.querySelector("#boton-reiniciar");
 const fraseFinal = document.querySelector(".frase-final");
 
 /* ------------------------------------------------------------
@@ -47,8 +47,8 @@ const fraseFinal = document.querySelector(".frase-final");
    ------------------------------------------------------------ */
 
 const perfil = {
-  datos: [],
-  decisiones: 0
+  datos: [],      // perfil.datos = array con los datos acumulados
+  decisiones: 0   //perfil.decisiones = cantidad de decisiones tomadas (8)
 };
 
 let indice = 0;
@@ -60,7 +60,7 @@ let maquinaFraseFinal = null;
 // La frase final se escribe en dos partes: la introducción y el
 // remate en magenta, con una pausa breve entre las dos.
 const primeraFraseFinal = "Esto es lo que se puede saber de vos.";
-const remateFraseFinal = '<br><span class="frase-remate">Lo construiste vos.</span>';
+const remateFraseFinal = '<br><span class="frase-remate">Lo construiste vos.</span>';  // El remate se inserta en el HTML con innerHTML, para que se vea en magenta.
 const htmlFraseFinal = primeraFraseFinal + remateFraseFinal;
 
 /* ------------------------------------------------------------
@@ -85,7 +85,7 @@ function elegir(opcion) {
   // Desactivamos el botón para que un doble clic no cuente dos veces.
   opcion.disabled = true;
 
-  // data-datos es un texto con los datos separados por "|".
+  // opcion.dataset.datos lee el atributo data-datos del HTML. dataset convierte data-datos en la propiedad datos.
   // split("|") lo convierte en un array.
   const datos = opcion.dataset.datos.split("|");
 
@@ -100,13 +100,13 @@ function elegir(opcion) {
 
   // Sumamos una decisión y actualizamos el contador visible.
   perfil.decisiones = perfil.decisiones + 1;
-  contadorDatos.textContent = perfil.datos.length;
+  contadorDatos.innerText = perfil.datos.length;
 
-  // Si ya hay datos, ocultamos el mensaje de expediente vacío.
+  // Si ya hay datos, ocultamos el mensaje de “Todavía no hay nada”.
   vacio.hidden = true;
 
   // Avisamos qué registró el sistema con esta elección.
-  ultimo.textContent = "El sistema registró: " + datos.join(", ") + ".";
+  ultimo.innerText = "El sistema registró: " + datos.join(", ") + ".";
 
   // Ocultamos la situación actual y avanzamos a la siguiente.
   situaciones[indice].classList.remove("activa");
@@ -114,8 +114,8 @@ function elegir(opcion) {
 
   if (indice < situaciones.length) {
     // Todavía quedan situaciones: mostramos la siguiente.
-    situaciones[indice].classList.add("activa");
-    contadorSituacion.textContent = "Situación " + (indice + 1) + " de " + situaciones.length;
+    situaciones[indice].classList.add("activa"); 
+    contadorSituacion.innerText = "Situación " + (indice + 1) + " de " + situaciones.length; // "Situacion x de 8"
 
     // Movemos el foco al título nuevo. El tabindex="-1" que tiene el h2 en el HTML
     // permite enfocarlo desde JS, aunque no sea un botón ni un enlace.
@@ -129,8 +129,8 @@ function elegir(opcion) {
 /* Crea un <li> con un dato y lo agrega a la lista del expediente. */
 function agregarDato(dato) {
   const item = document.createElement("li");
-  item.textContent = dato;
-  lista.appendChild(item);
+  item.innerText = dato;
+  lista.append(item);
 }
 
 /* ------------------------------------------------------------
@@ -147,11 +147,10 @@ function detenerFraseFinal() {
 }
 
 function escribirFraseFinal() {
-  // Cortamos una animación anterior.
+  // Si hay una animacion en curso, cortamos con .stop y limpia la variable.
   detenerFraseFinal();
 
-  // El constructor de Typewriter vacía el contenedor y crea el
-  // cursor; después se encolan las dos partes de la frase.
+  // El constructor de Typewriter vacía el contenedor y crea el cursor; después se encolan las dos partes de la frase.
   maquinaFraseFinal = new Typewriter(fraseFinal, {
     delay: 45,
     cursor: ""
@@ -176,16 +175,16 @@ function mostrarFinal() {
   // Copiamos cada dato del perfil a la lista final.
   for (let i = 0; i < perfil.datos.length; i++) {
     const item = document.createElement("li");
-    item.textContent = perfil.datos[i];
-    listaFinal.appendChild(item);
+    item.innerText = perfil.datos[i];
+    listaFinal.append(item);
   }
 
   // Completamos los números de la ficha.
-  finalDecisiones.textContent = perfil.decisiones;
-  finalDatos.textContent = perfil.datos.length;
+  finalDecisiones.innerText = perfil.decisiones;
+  finalDatos.innerText = perfil.datos.length;
 
   // Movemos el foco al título de la ficha.
-  document.getElementById("titulo-final").focus();
+  document.querySelector("#titulo-final").focus();
 
   // Escribimos la frase de cierre.
   escribirFraseFinal();
@@ -199,10 +198,10 @@ function reiniciar() {
 
   // Vaciamos la lista y los contadores visibles.
   lista.innerHTML = "";
-  contadorDatos.textContent = "0";
+  contadorDatos.innerText = "0";
   vacio.hidden = false;
-  ultimo.textContent = "";
-  contadorSituacion.textContent = "Situación 1 de " + situaciones.length;
+  ultimo.innerText = "";
+  contadorSituacion.innerText = "Situación 1 de " + situaciones.length;
 
   // Volvemos a habilitar todos los botones.
   for (let i = 0; i < opciones.length; i++) {
