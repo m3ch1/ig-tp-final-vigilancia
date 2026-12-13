@@ -11,8 +11,8 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 ## Enlaces
 
 - **Sitio publicado:** https://m3ch1.github.io/ig-tp-final-vigilancia/
-- **PDF de documentación:** [docs/documentacion.pdf](docs/documentacion.pdf)
-- **Apoyo visual de la presentación:** [docs/presentacion.pdf](docs/presentacion.pdf)
+- **PDF de documentación:** [docs/documentacion.pdf](docs/documentacion-finalIG2026-velazquez.pdf) 
+- **Apoyo visual de la presentación:** pendiente de publicación. 
 
 ## Tecnologías utilizadas
 
@@ -31,7 +31,15 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 
 ## Uso de Inteligencia Artificial
 
-Se usó un asistente de IA en OpenCode para comparar tipografías, ordenar el marco teórico, proponer la mecánica del juego y armar la galería. La selección de obras, la verificación de fuentes y las decisiones visuales fueron propias. La declaración crítica completa, con errores y correcciones, está en el PDF de documentación y en `docs/registro-ia.md`.
+Se utilizaron herramientas de Inteligencia Artificial en distintas etapas del proyecto:
+
+- **OpenCode:** se utilizó para comparar tipografías, ordenar el marco teórico, proponer la mecánica del juego, estructurar y generar partes de la galería y revisar validaciones técnicas.
+- **Claude:** se utilizó para cuestiones relacionadas con SVG y la generación de gráficos.
+- **DeepSeek:** se utilizó para consultas generales de investigación, generación inicial de textos para el sitio y apoyo al desarrollo de ideas.
+
+La selección de obras y textos, la verificación de fuentes, las correcciones técnicas, el descarte de propuestas y las decisiones finales sobre la interfaz fueron realizadas por mí. Las sugerencias de las herramientas se revisaron antes de incorporarlas y no sustituyen la comprensión ni la responsabilidad sobre el código y el proyecto.
+
+La declaración crítica completa, con aportes, modificaciones, errores y limitaciones, está en el PDF de documentación y en `docs/registro-ia.md`.
 
 ## Estructura del repositorio
 
