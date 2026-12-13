@@ -1,8 +1,29 @@
-/* ==========================================================
-   estilos.css
-   Identidad visual de "Nadie sostiene la torre".
-   Se carga después de Bootstrap para personalizar el tema.
-   ========================================================== */
+/* ============================================================
+   estilos.css — "Nadie sostiene la torre"
+   ------------------------------------------------------------
+   Hoja de estilos única del sitio. Se carga después de
+   Bootstrap para personalizar el tema sin usar una plantilla.
+
+   ÍNDICE
+   1. Base: fondo, texto, títulos, enlaces y etiquetas
+   2. Componentes globales: navbar, pie, botones y foco
+   3. Inicio (index.html)
+   4. Contexto: hojas de expediente (contexto.html)
+   5. Galería: archivo de la mirada (galeria.html)
+   6. Juego: el expediente (juego.html)
+   7. Contacto: formulario (contacto.html)
+   8. Créditos (creditos.html)
+   9. Responsive: pantallas medianas y chicas
+
+   Para navegar, buscá el número de sección con Ctrl+F.
+   ============================================================ */
+
+/* ============================================================
+   1. BASE
+   ------------------------------------------------------------
+   Fondo, color de texto, tipografías, títulos, enlaces y la
+   etiqueta chica que encabeza las secciones.
+   ============================================================ */
 
 body {
   background-color: #000000;
@@ -67,7 +88,15 @@ a:hover {
   text-transform: uppercase;
 }
 
-/* Barra de navegación */
+/* ============================================================
+   2. COMPONENTES GLOBALES
+   ------------------------------------------------------------
+   Piezas que se repiten en todas las páginas: barra de
+   navegación, pie, botones y foco visible.
+   ============================================================ */
+
+/* --- 2.1. Barra de navegación --- */
+
 .navbar {
   border-bottom: 1px solid rgba(244, 245, 242, 0.18);
 }
@@ -98,7 +127,8 @@ a:hover {
   border-color: rgba(244, 245, 242, 0.18);
 }
 
-/* Pie de página */
+/* --- 2.2. Pie de página --- */
+
 footer {
   border-top: 1px solid rgba(244, 245, 242, 0.18);
   color: rgba(244, 245, 242, 0.65);
@@ -111,7 +141,8 @@ footer p {
   text-transform: uppercase;
 }
 
-/* Botones */
+/* --- 2.3. Botones --- */
+
 .btn {
   border-radius: 0;
   font-family: "Departure Mono", monospace;
@@ -155,7 +186,35 @@ footer p {
   color: #000000;
 }
 
-/* Inicio: tres secciones con id y selectores de etiqueta adentro */
+/* --- 2.4. Foco visible --- */
+
+a:focus-visible,
+.form-control:focus-visible {
+  outline: 2px solid #A8F730;
+  outline-offset: 3px;
+}
+
+.btn:focus-visible,
+.navbar-toggler:focus-visible,
+.filtro:focus-visible,
+.opcion:focus-visible {
+  outline: 2px solid #F4F5F2;
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+.hoja .texto a:focus-visible {
+  outline-color: #2803FF;
+}
+
+/* ============================================================
+   3. INICIO (index.html)
+   ------------------------------------------------------------
+   Portada, recorrido de tres entradas y cierre.
+   ============================================================ */
+
+/* --- 3.1. Portada y recorrido --- */
+
 #portada {
   padding: 6rem 0 2.5rem;
 }
@@ -244,6 +303,8 @@ footer p {
   font-size: 14px;
 }
 
+/* --- 3.2. Cierre --- */
+
 #cierre {
   padding: 4rem 0 6rem;
   border-top: 1px solid rgba(244, 245, 242, 0.18);
@@ -269,205 +330,13 @@ footer p {
   line-height: 1.4;
 }
 
-/* Formularios */
-.form-label {
-  color: rgba(244, 245, 242, 0.65);
-  font-size: 13px;
-}
+/* ============================================================
+   4. CONTEXTO: HOJAS DE EXPEDIENTE (contexto.html)
+   ------------------------------------------------------------
+   La única página con fondo claro. Cada sección es una hoja
+   con encabezado negro y cuerpo off-white.
+   ============================================================ */
 
-.form-control {
-  border: 1px solid rgba(244, 245, 242, 0.18);
-  border-radius: 0;
-  background-color: #000000;
-  color: #F4F5F2;
-}
-
-.form-control:focus {
-  border-color: #A8F730;
-  background-color: #000000;
-  color: #F4F5F2;
-  box-shadow: none;
-}
-
-.form-control::placeholder {
-  color: rgba(244, 245, 242, 0.4);
-}
-
-.form-control.campo-invalido,
-.form-control.campo-invalido:focus {
-  border-color: #E727CD;
-}
-
-.error-campo {
-  margin: 0.35rem 0 0;
-  color: #E727CD;
-  font-family: "Departure Mono", monospace;
-  font-size: 12px;
-  line-height: 1.4;
-}
-
-.nota-formulario {
-  margin-bottom: 1.25rem;
-  color: rgba(244, 245, 242, 0.55);
-  font-size: 12px;
-}
-
-.bajada-contacto {
-  max-width: 620px;
-  margin-bottom: 2rem;
-  font-size: 18px;
-}
-
-.cierre-contacto {
-  max-width: 620px;
-  margin-top: 1.5rem;
-  margin-bottom: 0;
-  color: rgba(244, 245, 242, 0.65);
-  font-size: 14px;
-}
-
-.contacto-bloque {
-  margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 3px solid #A8F730;
-}
-
-.contacto-bloque h2 {
-  margin-top: 0;
-}
-
-.estado-formulario {
-  margin-top: 1rem;
-  padding-left: 0.75rem;
-  font-family: "Departure Mono", monospace;
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.estado-formulario:empty {
-  margin-top: 0;
-  padding-left: 0;
-}
-
-.estado-formulario.exito {
-  border-left: 3px solid #A8F730;
-  color: #A8F730;
-}
-
-.estado-formulario.fallo {
-  border-left: 3px solid #E727CD;
-  color: #E727CD;
-}
-
-/* Créditos (creditos.html) */
-.creditos-contenido {
-  max-width: 860px;
-  margin: 0 auto;
-}
-
-.creditos-encabezado {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.6rem 1rem;
-  border-top: 3px solid #A8F730;
-  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
-}
-
-.creditos-encabezado .etiqueta:last-child {
-  color: rgba(244, 245, 242, 0.65);
-}
-
-.creditos-bajada {
-  max-width: 620px;
-  margin-bottom: 2.5rem;
-  font-size: 18px;
-}
-
-.creditos-bloque {
-  margin-top: 2.5rem;
-  padding-top: 1rem;
-  border-top: 3px solid #A8F730;
-}
-
-.creditos-bloque h2 {
-  margin-top: 0;
-}
-
-.creditos-titulo {
-  display: flex;
-  align-items: baseline;
-  gap: 0.75rem;
-}
-
-.creditos-numero {
-  color: #A8F730;
-  font-family: "Departure Mono", monospace;
-  font-size: 13px;
-  letter-spacing: 0.1em;
-}
-
-.creditos-datos {
-  margin-bottom: 0;
-}
-
-.creditos-datos dt {
-  color: #A8F730;
-  font-family: "Departure Mono", monospace;
-  font-size: 12px;
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-.creditos-datos dd {
-  margin-bottom: 0.9rem;
-}
-
-.creditos-datos dd:last-child {
-  margin-bottom: 0;
-}
-
-.creditos-grupo {
-  padding: 1.25rem;
-  border: 1px solid rgba(244, 245, 242, 0.18);
-  background-color: rgba(244, 245, 242, 0.03);
-}
-
-.creditos-grupo + .creditos-grupo {
-  margin-top: 1rem;
-}
-
-.creditos-grupo h3 {
-  margin-top: 0;
-}
-
-.creditos-grupo > :last-child {
-  margin-bottom: 0;
-}
-
-.creditos-grupo ul {
-  padding-left: 1.2rem;
-}
-
-.creditos-grupo li::marker {
-  color: #A8F730;
-}
-
-.creditos-grupo li + li {
-  margin-top: 0.4rem;
-}
-
-.creditos-nota {
-  margin-top: 2.5rem;
-  padding: 1rem 1.25rem;
-  border-left: 3px solid #A8F730;
-  background-color: rgba(244, 245, 242, 0.04);
-  color: rgba(244, 245, 242, 0.75);
-}
-
-/* Hoja clara: se usa en Contexto */
 .hoja {
   max-width: 760px;
   margin: 0 auto 2rem;
@@ -655,65 +524,166 @@ footer p {
   color: rgba(0, 0, 0, 0.75);
 }
 
-/* Foco visible */
-a:focus-visible,
-.form-control:focus-visible {
-  outline: 2px solid #A8F730;
-  outline-offset: 3px;
+/* ============================================================
+   5. GALERÍA: ARCHIVO DE LA MIRADA (galeria.html)
+   ------------------------------------------------------------
+   Filtros por categoría, grilla de tarjetas y panel de detalle.
+   ============================================================ */
+
+#galeria-archivo .intro {
+  max-width: 640px;
+  color: rgba(244, 245, 242, 0.65);
 }
 
-.btn:focus-visible,
-.navbar-toggler:focus-visible,
-.filtro:focus-visible,
-.opcion:focus-visible {
-  outline: 2px solid #F4F5F2;
-  outline-offset: 3px;
-  box-shadow: none;
+#galeria-archivo .nota {
+  margin: 1.5rem 0 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 14px;
 }
 
-.hoja .texto a:focus-visible {
-  outline-color: #2803FF;
+/* Filtros por categoría */
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 2rem 0 1rem;
 }
 
-/* Ajustes para pantallas medianas */
-@media (max-width: 767px) {
-  #portada {
-    padding: 3.5rem 0 2rem;
-  }
-
-  #portada h1 {
-    font-size: 55px;
-  }
-
-  #recorrido {
-    padding: 2.5rem 0;
-  }
-
-  #recorrido li a {
-    grid-template-columns: 44px 1fr;
-    gap: 0 0.75rem;
-  }
-
-  #recorrido li a p {
-    grid-column: 2;
-    margin-top: 0.25rem;
-    font-size: 14px;
-  }
-
-  #cierre {
-    padding: 2.5rem 0 4rem;
-  }
-
-  .hoja {
-    margin: 0 auto 1rem;
-  }
+.filtro {
+  padding: 0.4rem 0.9rem;
+  border: 1px solid rgba(244, 245, 242, 0.25);
+  border-radius: 0;
+  background-color: transparent;
+  color: rgba(244, 245, 242, 0.65);
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-/* ==========================================================
-   Juego: El expediente (juego.html)
-   ----------------------------------------------------------
-   Tarjeta de situaciones, panel del expediente y ficha final.
-   ========================================================== */
+.filtro:hover,
+.filtro.activo {
+  border-color: #A8F730;
+  color: #A8F730;
+}
+
+.contador-galeria {
+  margin-bottom: 1.5rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-family: "Departure Mono", monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* Tarjetas de la grilla */
+.tarjeta-galeria {
+  display: block;
+  height: 100%;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  background-color: #0A0A0A;
+  color: #F4F5F2;
+  text-decoration: none;
+}
+
+.tarjeta-galeria:hover,
+.tarjeta-galeria:focus-visible {
+  border-color: #A8F730;
+  color: #F4F5F2;
+}
+
+.tarjeta-galeria img {
+  object-fit: cover;
+}
+
+.galeria-texto {
+  padding: 0.9rem 1rem 1rem;
+}
+
+.galeria-categoria {
+  margin-bottom: 0.35rem;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.galeria-titulo {
+  margin-bottom: 0.25rem;
+  font-family: "Departure Mono", monospace;
+  font-size: 17px;
+  line-height: 1.25;
+}
+
+.galeria-anio {
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.5);
+  font-size: 12px;
+}
+
+/* Panel de detalle */
+.detalle-galeria {
+  margin: 0 0 2rem;
+  padding: 1.5rem;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  border-top: 3px solid #A8F730;
+  background-color: #0A0A0A;
+}
+
+.detalle-galeria img {
+  width: 100%;
+  height: auto;
+  max-height: 600px;
+  object-fit: contain;
+  border: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.detalle-galeria h2 {
+  margin-top: 0.25rem;
+  margin-bottom: 0.75rem;
+  font-size: 30px;
+}
+
+.detalle-meta {
+  margin-bottom: 1rem;
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+}
+
+.detalle-descripcion,
+.detalle-porque {
+  font-size: 15px;
+}
+
+.detalle-rotulo {
+  margin-bottom: 0.25rem;
+  color: rgba(244, 245, 242, 0.5);
+  font-family: "Departure Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.detalle-porque {
+  padding-left: 1rem;
+  border-left: 3px solid #A8F730;
+}
+
+.detalle-fuente {
+  margin-bottom: 0;
+  color: rgba(244, 245, 242, 0.65);
+  font-size: 12px;
+}
+
+/* ============================================================
+   6. JUEGO: EL EXPEDIENTE (juego.html)
+   ------------------------------------------------------------
+   Tarjeta de situaciones, panel del expediente, ficha final
+   y bloque de reglas.
+   ============================================================ */
 
 #juego-expediente .intro {
   max-width: 640px;
@@ -915,8 +885,8 @@ a:focus-visible,
   color: #E727CD;
 }
 
-/* Typewriter agrega su propio cursor; lo ocultamos para que no
-   quede una barrita parpadeante al terminar la frase. */
+/* Typewriter agrega su propio cursor; lo oculo para que no
+   quede una barrita parpadeando al terminar la frase. */
 .frase-final .Typewriter__cursor {
   display: none;
 }
@@ -961,161 +931,266 @@ a:focus-visible,
   font-size: 14px;
 }
 
-/* ==========================================================
-   Galería: Archivo de la mirada (galeria.html)
-   ----------------------------------------------------------
-   Filtros, grilla de tarjetas y panel de detalle.
-   ========================================================== */
+/* ============================================================
+   7. CONTACTO: FORMULARIO (contacto.html)
+   ------------------------------------------------------------
+   Campos, mensajes de error y estados del envío.
+   ============================================================ */
 
-#galeria-archivo .intro {
-  max-width: 640px;
+/* --- 7.1. Campos y mensajes de error --- */
+
+.form-label {
   color: rgba(244, 245, 242, 0.65);
+  font-size: 13px;
 }
 
-#galeria-archivo .nota {
-  margin: 1.5rem 0 0;
+.form-control {
+  border: 1px solid rgba(244, 245, 242, 0.18);
+  border-radius: 0;
+  background-color: #000000;
+  color: #F4F5F2;
+}
+
+.form-control:focus {
+  border-color: #A8F730;
+  background-color: #000000;
+  color: #F4F5F2;
+  box-shadow: none;
+}
+
+.form-control::placeholder {
+  color: rgba(244, 245, 242, 0.4);
+}
+
+.form-control.campo-invalido,
+.form-control.campo-invalido:focus {
+  border-color: #E727CD;
+}
+
+.error-campo {
+  margin: 0.35rem 0 0;
+  color: #E727CD;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.nota-formulario {
+  margin-bottom: 1.25rem;
+  color: rgba(244, 245, 242, 0.55);
+  font-size: 12px;
+}
+
+.bajada-contacto {
+  max-width: 620px;
+  margin-bottom: 2rem;
+  font-size: 18px;
+}
+
+.cierre-contacto {
+  max-width: 620px;
+  margin-top: 1.5rem;
+  margin-bottom: 0;
   color: rgba(244, 245, 242, 0.65);
   font-size: 14px;
 }
 
-/* Filtros por categoría */
-.filtros {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 2rem 0 1rem;
+.contacto-bloque {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid #A8F730;
 }
 
-.filtro {
-  padding: 0.4rem 0.9rem;
-  border: 1px solid rgba(244, 245, 242, 0.25);
-  border-radius: 0;
-  background-color: transparent;
-  color: rgba(244, 245, 242, 0.65);
+.contacto-bloque h2 {
+  margin-top: 0;
+}
+
+/* --- 7.2. Estados del envío --- */
+
+.estado-formulario {
+  margin-top: 1rem;
+  padding-left: 0.75rem;
   font-family: "Departure Mono", monospace;
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  cursor: pointer;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-.filtro:hover,
-.filtro.activo {
-  border-color: #A8F730;
+.estado-formulario:empty {
+  margin-top: 0;
+  padding-left: 0;
+}
+
+.estado-formulario.exito {
+  border-left: 3px solid #A8F730;
   color: #A8F730;
 }
 
-.contador-galeria {
-  margin-bottom: 1.5rem;
-  color: rgba(244, 245, 242, 0.5);
+.estado-formulario.fallo {
+  border-left: 3px solid #E727CD;
+  color: #E727CD;
+}
+
+/* ============================================================
+   8. CRÉDITOS (creditos.html)
+   ------------------------------------------------------------
+   Ficha técnica, datos y grupos de recursos.
+   ============================================================ */
+
+/* --- 8.1. Ficha técnica y datos --- */
+
+.creditos-contenido {
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+.creditos-encabezado {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 1rem;
+  border-top: 3px solid #A8F730;
+  border-bottom: 1px solid rgba(244, 245, 242, 0.18);
+}
+
+.creditos-encabezado .etiqueta:last-child {
+  color: rgba(244, 245, 242, 0.65);
+}
+
+.creditos-bajada {
+  max-width: 620px;
+  margin-bottom: 2.5rem;
+  font-size: 18px;
+}
+
+.creditos-bloque {
+  margin-top: 2.5rem;
+  padding-top: 1rem;
+  border-top: 3px solid #A8F730;
+}
+
+.creditos-bloque h2 {
+  margin-top: 0;
+}
+
+.creditos-titulo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.75rem;
+}
+
+.creditos-numero {
+  color: #A8F730;
   font-family: "Departure Mono", monospace;
-  font-size: 11px;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.creditos-datos {
+  margin-bottom: 0;
+}
+
+.creditos-datos dt {
+  color: #A8F730;
+  font-family: "Departure Mono", monospace;
+  font-size: 12px;
+  font-weight: 400;
   letter-spacing: 0.1em;
   text-transform: uppercase;
 }
 
-/* Tarjetas de la grilla */
-.tarjeta-galeria {
-  display: block;
-  height: 100%;
-  border: 1px solid rgba(244, 245, 242, 0.18);
-  background-color: #0A0A0A;
-  color: #F4F5F2;
-  text-decoration: none;
+.creditos-datos dd {
+  margin-bottom: 0.9rem;
 }
 
-.tarjeta-galeria:hover,
-.tarjeta-galeria:focus-visible {
-  border-color: #A8F730;
-  color: #F4F5F2;
-}
-
-.tarjeta-galeria img {
-  object-fit: cover;
-}
-
-.galeria-texto {
-  padding: 0.9rem 1rem 1rem;
-}
-
-.galeria-categoria {
-  margin-bottom: 0.35rem;
-  color: #A8F730;
-  font-family: "Departure Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.galeria-titulo {
-  margin-bottom: 0.25rem;
-  font-family: "Departure Mono", monospace;
-  font-size: 17px;
-  line-height: 1.25;
-}
-
-.galeria-anio {
+.creditos-datos dd:last-child {
   margin-bottom: 0;
-  color: rgba(244, 245, 242, 0.5);
-  font-size: 12px;
 }
 
-/* Panel de detalle */
-.detalle-galeria {
-  margin: 0 0 2rem;
-  padding: 1.5rem;
+/* --- 8.2. Recursos y nota final --- */
+
+.creditos-grupo {
+  padding: 1.25rem;
   border: 1px solid rgba(244, 245, 242, 0.18);
-  border-top: 3px solid #A8F730;
-  background-color: #0A0A0A;
+  background-color: rgba(244, 245, 242, 0.03);
 }
 
-.detalle-galeria img {
-  width: 100%;
-  height: auto;
-  max-height: 600px;
-  object-fit: contain;
-  border: 1px solid rgba(244, 245, 242, 0.18);
+.creditos-grupo + .creditos-grupo {
+  margin-top: 1rem;
 }
 
-.detalle-galeria h2 {
-  margin-top: 0.25rem;
-  margin-bottom: 0.75rem;
-  font-size: 30px;
+.creditos-grupo h3 {
+  margin-top: 0;
 }
 
-.detalle-meta {
-  margin-bottom: 1rem;
+.creditos-grupo > :last-child {
+  margin-bottom: 0;
+}
+
+.creditos-grupo ul {
+  padding-left: 1.2rem;
+}
+
+.creditos-grupo li::marker {
   color: #A8F730;
-  font-family: "Departure Mono", monospace;
-  font-size: 12px;
 }
 
-.detalle-descripcion,
-.detalle-porque {
-  font-size: 15px;
+.creditos-grupo li + li {
+  margin-top: 0.4rem;
 }
 
-.detalle-rotulo {
-  margin-bottom: 0.25rem;
-  color: rgba(244, 245, 242, 0.5);
-  font-family: "Departure Mono", monospace;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.detalle-porque {
-  padding-left: 1rem;
+.creditos-nota {
+  margin-top: 2.5rem;
+  padding: 1rem 1.25rem;
   border-left: 3px solid #A8F730;
+  background-color: rgba(244, 245, 242, 0.04);
+  color: rgba(244, 245, 242, 0.75);
 }
 
-.detalle-fuente {
-  margin-bottom: 0;
-  color: rgba(244, 245, 242, 0.65);
-  font-size: 12px;
+/* ============================================================
+   9. RESPONSIVE
+   ------------------------------------------------------------
+   Ajustes para pantallas medianas (767 px) y chicas (576 px).
+   Van al final para pisar los estilos base cuando corresponda.
+   ============================================================ */
+
+/* --- 9.1. Pantallas medianas (hasta 767 px) --- */
+
+@media (max-width: 767px) {
+  #portada {
+    padding: 3.5rem 0 2rem;
+  }
+
+  #portada h1 {
+    font-size: 55px;
+  }
+
+  #recorrido {
+    padding: 2.5rem 0;
+  }
+
+  #recorrido li a {
+    grid-template-columns: 44px 1fr;
+    gap: 0 0.75rem;
+  }
+
+  #recorrido li a p {
+    grid-column: 2;
+    margin-top: 0.25rem;
+    font-size: 14px;
+  }
+
+  #cierre {
+    padding: 2.5rem 0 4rem;
+  }
+
+  .hoja {
+    margin: 0 auto 1rem;
+  }
 }
 
-/* Ajustes para pantallas chicas (todo el sitio) */
+/* --- 9.2. Pantallas chicas (hasta 576 px) --- */
+
 @media (max-width: 576px) {
   h1 {
     font-size: 33px;

@@ -11,7 +11,7 @@
       categoría elegida.
    3. Al hacer clic en una tarjeta, se completa el panel de detalle
       y el foco pasa al título de la ficha.
-   ============================================================ */
+   ============================================================= */
 
 /* ------------------------------------------------------------
    1. Datos de las fichas
@@ -19,7 +19,8 @@
    obras propias, para no mostrar un enlace que no existe.
    ------------------------------------------------------------ */
 
-const fichas = [
+//Array de 12 objetos, cada uno con los datos de una ficha
+const fichas = [ 
   {
     numero: "01",
     titulo: "Plano del Panóptico",
@@ -182,24 +183,24 @@ const fichas = [
    2. Referencias al HTML
    ------------------------------------------------------------ */
 
-const galeria = document.getElementById("galeria");
+const galeria = document.querySelector("#galeria");
 const botonesFiltro = document.querySelectorAll(".filtro");
-const contadorGaleria = document.getElementById("contador-galeria");
+const contadorGaleria = document.querySelector("#contador-galeria");
 
-const detalle = document.getElementById("detalle-galeria");
-const detalleImagen = document.getElementById("detalle-imagen");
-const detalleCategoria = document.getElementById("detalle-categoria");
-const detalleTitulo = document.getElementById("detalle-titulo");
-const detalleMeta = document.getElementById("detalle-meta");
-const detalleDescripcion = document.getElementById("detalle-descripcion");
-const detallePorQue = document.getElementById("detalle-porque");
-const detalleEnlace = document.getElementById("detalle-enlace");
-const detalleCredito = document.getElementById("detalle-credito");
-const botonCerrar = document.getElementById("cerrar-detalle");
+const detalle = document.querySelector("#detalle-galeria");
+const detalleImagen = document.querySelector("#detalle-imagen");
+const detalleCategoria = document.querySelector("#detalle-categoria");
+const detalleTitulo = document.querySelector("#detalle-titulo");
+const detalleMeta = document.querySelector("#detalle-meta");
+const detalleDescripcion = document.querySelector("#detalle-descripcion");
+const detallePorQue = document.querySelector("#detalle-porque");
+const detalleEnlace = document.querySelector("#detalle-enlace");
+const detalleCredito = document.querySelector("#detalle-credito");
+const botonCerrar = document.querySelector("#cerrar-detalle");
 
 /* Guardamos qué ficha y qué enlace están abiertos para poder
    devolver el foco cuando se cierra el detalle. */
-let fichaAbierta = null;
+let fichaAbierta = null;      //null indica que no hay ficha abierta
 let enlaceAbierto = null;
 
 /* ------------------------------------------------------------
@@ -209,53 +210,53 @@ let enlaceAbierto = null;
 /* Crea una tarjeta con la imagen y los datos principales. */
 function crearTarjeta(ficha) {
   const columna = document.createElement("div");
-  columna.className = "col-12 col-sm-6 col-lg-4 col-ficha";
+  columna.classList.add("col-12", "col-sm-6", "col-lg-4", "col-ficha");
   columna.dataset.categoria = ficha.categoria;
 
   // La tarjeta entera es un enlace: se puede abrir con clic o teclado.
   const enlace = document.createElement("a");
-  enlace.className = "tarjeta-galeria";
+  enlace.classList.add("tarjeta-galeria");
   enlace.href = "#detalle-galeria";
 
   const marco = document.createElement("div");
-  marco.className = "ratio ratio-4x3";
+  marco.classList.add("ratio", "ratio-4x3");
 
   const imagen = document.createElement("img");
   imagen.src = ficha.archivo;
   imagen.alt = ficha.alt;
-  imagen.loading = "lazy";
+  imagen.loading = "lazy"; //atributo lazy para que la imagen cargue solo cuando el usuario se acerque a ella
 
-  marco.appendChild(imagen);
+  marco.append(imagen); // Inserto la imagen en un marco 4x3
 
   const texto = document.createElement("div");
-  texto.className = "galeria-texto";
+  texto.classList.add("galeria-texto");
 
   const categoria = document.createElement("p");
-  categoria.className = "galeria-categoria";
-  categoria.textContent = "Ficha " + ficha.numero + " · " + ficha.categoria;
+  categoria.classList.add("galeria-categoria");
+  categoria.innerText = "Ficha " + ficha.numero + " · " + ficha.categoria;
 
   const titulo = document.createElement("p");
-  titulo.className = "galeria-titulo";
-  titulo.textContent = ficha.titulo;
+  titulo.classList.add("galeria-titulo");
+  titulo.innerText = ficha.titulo;
 
   const anio = document.createElement("p");
-  anio.className = "galeria-anio";
-  anio.textContent = ficha.anio;
+  anio.classList.add("galeria-anio");
+  anio.innerText = ficha.anio;
 
-  texto.appendChild(categoria);
-  texto.appendChild(titulo);
-  texto.appendChild(anio);
+  texto.append(categoria);
+  texto.append(titulo);
+  texto.append(anio);
 
-  enlace.appendChild(marco);
-  enlace.appendChild(texto);
+  enlace.append(marco);
+  enlace.append(texto);
 
   enlace.addEventListener("click", function (evento) {
     evento.preventDefault();
     abrirDetalle(ficha, enlace);
   });
 
-  columna.appendChild(enlace);
-  galeria.appendChild(columna);
+  columna.append(enlace);
+  galeria.append(columna);
 }
 
 /* Completa el panel de detalle con los datos de una ficha. */
@@ -266,20 +267,20 @@ function abrirDetalle(ficha, enlace) {
   detalleImagen.src = ficha.archivo;
   detalleImagen.alt = ficha.alt;
 
-  detalleCategoria.textContent = "Ficha " + ficha.numero + " · " + ficha.categoria;
-  detalleTitulo.textContent = ficha.titulo;
-  detalleMeta.textContent = ficha.autor + " · " + ficha.anio;
-  detalleDescripcion.textContent = ficha.descripcion;
-  detallePorQue.textContent = ficha.porQue;
+  detalleCategoria.innerText = "Ficha " + ficha.numero + " · " + ficha.categoria;
+  detalleTitulo.innerText = ficha.titulo;
+  detalleMeta.innerText = ficha.autor + " · " + ficha.anio;
+  detalleDescripcion.innerText = ficha.descripcion;
+  detallePorQue.innerText = ficha.porQue;
 
   // Las obras propias no tienen enlace de fuente.
   if (ficha.fuente === "") {
     detalleEnlace.hidden = true;
-    detalleCredito.textContent = ficha.credito;
+    detalleCredito.innerText = ficha.credito;
   } else {
     detalleEnlace.hidden = false;
     detalleEnlace.href = ficha.fuente;
-    detalleCredito.textContent = " · " + ficha.credito;
+    detalleCredito.innerText = " · " + ficha.credito;
   }
 
   detalle.hidden = false;
@@ -332,9 +333,9 @@ function filtrar(categoria, boton) {
 /* Actualiza el texto "12 fichas" o "1 ficha". */
 function actualizarContador(cantidad) {
   if (cantidad === 1) {
-    contadorGaleria.textContent = "1 ficha";
+    contadorGaleria.innerText = "1 ficha";
   } else {
-    contadorGaleria.textContent = cantidad + " fichas";
+    contadorGaleria.innerText = cantidad + " fichas";
   }
 }
 

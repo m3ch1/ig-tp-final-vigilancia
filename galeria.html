@@ -65,7 +65,7 @@
          Está oculto hasta que se hace clic en una tarjeta.
          El título tiene tabindex="-1" para que el JS le dé foco.
          ========================================================== -->
-    <section class="detalle-galeria" id="detalle-galeria" hidden>
+    <section class="detalle-galeria" id="detalle-galeria" hidden> <!--El atributo hidden para ocultar el detalle inicialmente-->
       <div class="row g-4">
         <div class="col-lg-7">
           <img id="detalle-imagen" src="img/panopticon.png" alt="Detalle de la imagen de la ficha seleccionada.">
@@ -74,7 +74,7 @@
           <div class="d-flex justify-content-between align-items-start gap-3">
             <div>
               <p class="etiqueta" id="detalle-categoria"></p>
-              <h2 id="detalle-titulo" tabindex="-1">Detalle de la ficha</h2>
+              <h2 id="detalle-titulo" tabindex="-1">Detalle de la ficha</h2>  <!--El atributo tabindex="-1" para que el JS le dé foco al h2-->
             </div>
             <button class="btn boton-borde" type="button" id="cerrar-detalle">Cerrar</button>
           </div>
@@ -94,7 +94,7 @@
          GRILLA
          Las tarjetas se generan desde js/galeria.js.
          ========================================================== -->
-    <div class="row g-4" id="galeria"></div>
+    <div class="row g-4" id="galeria"></div> <!--Contenedor vacio donde JS insertara las tarjetas-->
 
     <p class="nota">Las fuentes y los créditos completos de cada imagen están en la ficha y en <a href="creditos.html">Créditos</a>.</p>
   </main>
