@@ -12,7 +12,7 @@ Sitio del Trabajo Práctico Final de Informática General (UNA, 2026). Parte del
 
 - **Sitio publicado:** https://m3ch1.github.io/ig-tp-final-vigilancia/
 - **PDF de documentación:** [docs/documentacion.pdf](docs/documentacion-finalIG2026-velazquez.pdf) 
-- **Apoyo visual de la presentación:** [docs/presentacion.pdf](docs/presentacion-finalIG2026-velazquez.pdf)pendiente de publicación. 
+- **Apoyo visual de la presentación:** [docs/presentacion.pdf](docs/presentacion-finalIG2026-velazquez.pdf)
 
 ## Tecnologías utilizadas
 
